@@ -1,0 +1,1663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSA Interview Prep: step-by-step solutions</title>
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --panel2: #f1f3f6; --border: #dfe3e8; --text: #1d232b;
+  --muted: #5f6b7a; --faint: #a3acb8; --code-bg: #fbfcfd; --line-hl: #fff1e6;
+  --orange: #ea6a0c; --green: #15893f; --blue: #2563eb; --yellow: #c99400; --gray: #9aa4b2;
+  --red: #d62929; --purple: #8b3fd9;
+  --kw: #8b3fd9; --str: #15803d; --num: #b45309; --cmt: #8a94a3; --fn: #1d4ed8;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1216; --panel: #171b21; --panel2: #1e232b; --border: #2c333d; --text: #e6e9ee;
+    --muted: #9aa5b4; --faint: #5b6574; --code-bg: #13171c; --line-hl: #3a2614;
+    --orange: #fb8c3c; --green: #3fbf6f; --blue: #5b8ef5; --yellow: #e7bb2f; --gray: #6b7686;
+    --red: #f05252; --purple: #b07cf2;
+    --kw: #c39bf7; --str: #6fd38f; --num: #f0a95b; --cmt: #6f7a89; --fn: #7aa7ff;
+    --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1216; --panel: #171b21; --panel2: #1e232b; --border: #2c333d; --text: #e6e9ee;
+  --muted: #9aa5b4; --faint: #5b6574; --code-bg: #13171c; --line-hl: #3a2614;
+  --orange: #fb8c3c; --green: #3fbf6f; --blue: #5b8ef5; --yellow: #e7bb2f; --gray: #6b7686;
+  --red: #f05252; --purple: #b07cf2;
+  --kw: #c39bf7; --str: #6fd38f; --num: #f0a95b; --cmt: #6f7a89; --fn: #7aa7ff;
+  --shadow: none;
+}
+/* Fonts: a plain readable sans for prose; the editor's monospace stack for all code and values. */
+:root {
+  --sans: "Noto Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: Menlo, Monaco, Consolas, "Droid Sans Mono", "DejaVu Sans Mono", "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font: 16px/1.6 var(--sans);
+  padding-bottom: 96px;
+}
+code, pre, .mono { font-family: var(--mono); }
+code { background: var(--panel2); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+a { color: var(--blue); }
+.wrap { max-width: 1400px; margin: 0 auto; padding: 0 16px; }
+header.top {
+  display: flex; align-items: center; gap: 12px; padding: 14px 0 6px; flex-wrap: wrap;
+}
+header.top h1 { font-size: 20px; margin: 0; flex: 1; min-width: 200px; }
+.panel {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: var(--shadow); padding: 14px; margin: 12px 0; min-width: 0;
+}
+.panel h2 { font-size: 16px; font-weight: 600; color: var(--text);
+  margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+.panel h3 { font-size: 14px; margin: 0 0 6px; color: var(--text); font-weight: 600; }
+button, select {
+  font: inherit; color: var(--text); background: var(--panel2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--blue); }
+button:disabled { opacity: .45; cursor: default; }
+button.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+select { max-width: 100%; }
+
+/* Problem section */
+.prob-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.prob-head select { flex: 1; min-width: 220px; }
+.prob-title { font-size: 20px; font-weight: 650; margin: 12px 0 2px; }
+.tier { color: var(--muted); font-size: 14px; }
+.methods { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.task { font-size: 16px; max-width: 900px; margin: 12px 0; white-space: pre-line; }
+details.more { margin: 6px 0; }
+details.more > summary { cursor: pointer; color: var(--blue); font-size: 15px; }
+header.top h1 small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
+/* Task details: one item per line, label on its own line above the text. */
+.task-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; max-width: 900px; }
+.task-grid div { font-size: 15px; white-space: pre-line; }
+.task-grid b { display: block; font-weight: 600; color: var(--text); }
+.examples { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 8px; }
+.io { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: start; }
+.io .k { color: var(--muted); font-size: 14px; }
+.io .v { font-family: var(--mono); font-size: 14px; word-break: break-word; }
+.note { color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+.ok { color: var(--green); font-weight: 600; }
+.bad { color: var(--red); font-weight: 600; }
+
+/* Legend */
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 2px solid; }
+.sw.orange { border-color: var(--orange); background: color-mix(in srgb, var(--orange) 30%, transparent); }
+.sw.green { border-color: var(--green); background: color-mix(in srgb, var(--green) 30%, transparent); }
+.sw.blue { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 30%, transparent); }
+.sw.yellow { border-color: var(--yellow); background: color-mix(in srgb, var(--yellow) 30%, transparent); }
+.sw.gray { border-color: var(--gray); background: color-mix(in srgb, var(--gray) 20%, transparent); }
+.sw.red { border-color: var(--red); background: color-mix(in srgb, var(--red) 30%, transparent); }
+.sw.purple { border-color: var(--purple); background: color-mix(in srgb, var(--purple) 30%, transparent); }
+
+/* Visualization */
+.viz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px; }
+.vp { border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: var(--panel2);
+  min-width: 0; overflow: hidden; }
+.vp.wide { grid-column: 1 / -1; }
+.vp-title { font-size: 13px; color: var(--text); margin-bottom: 6px; font-family: var(--mono); }
+.scroll-x { overflow-x: auto; overflow-y: hidden; }
+.diagram-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+.diagram-tools button { font-size: 12px; padding: 3px 8px; }
+.diagram { overflow: auto; max-height: 60vh; }
+.diagram svg { display: block; max-width: 100%; height: auto; max-height: 58vh; margin: auto; }
+.vp.detail .diagram { cursor: grab; }
+.vp.detail .diagram.panning { cursor: grabbing; user-select: none; }
+.vp.detail .diagram svg { max-width: none; max-height: none; margin: 0; }
+.empty { color: var(--faint); font-style: italic; font-size: 13px; }
+
+.arr { display: flex; gap: 4px; align-items: flex-end; padding: 2px 2px 4px; width: max-content; }
+.cell { display: flex; flex-direction: column; align-items: center; min-width: 38px; }
+.cell .idx { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+.cell .box {
+  min-width: 38px; height: 38px; padding: 0 6px; display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--border); border-radius: 7px; background: var(--panel);
+  font-family: var(--mono); font-size: 14px; white-space: nowrap; transition: background .15s;
+}
+.cell .bar { width: 26px; background: color-mix(in srgb, var(--gray) 45%, transparent); border-radius: 4px 4px 0 0; margin-bottom: 2px; }
+.cell .ptrs { min-height: 16px; display: flex; flex-direction: column; align-items: center; gap: 1px; margin-top: 2px; }
+.ptr { font-size: 12px; font-weight: 650; font-family: var(--mono); line-height: 1.2; }
+.ptr::before { content: "▲ "; font-size: 8px; }
+.c-orange { color: var(--orange); } .c-blue { color: var(--blue); } .c-green { color: var(--green); }
+.c-purple { color: var(--purple); } .c-yellow { color: var(--yellow); } .c-red { color: var(--red); }
+.box.st-orange, .gcell.st-orange, .chip.st-orange { border-color: var(--orange); background: color-mix(in srgb, var(--orange) 26%, var(--panel)); }
+.box.st-blue, .gcell.st-blue, .chip.st-blue { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 22%, var(--panel)); }
+.box.st-purple, .gcell.st-purple, .chip.st-purple { border-color: var(--purple); background: color-mix(in srgb, var(--purple) 22%, var(--panel)); }
+.box.st-green, .gcell.st-green, .chip.st-green { border-color: var(--green); background: color-mix(in srgb, var(--green) 22%, var(--panel)); }
+.box.st-yellow, .gcell.st-yellow, .chip.st-yellow { border-color: var(--yellow); background: color-mix(in srgb, var(--yellow) 26%, var(--panel)); }
+.box.st-red, .gcell.st-red, .chip.st-red { border-color: var(--red); background: color-mix(in srgb, var(--red) 24%, var(--panel)); }
+.box.inwin { background: color-mix(in srgb, var(--blue) 12%, var(--panel)); }
+.box.out { opacity: .38; }
+.chg { outline: 2px dashed var(--orange); outline-offset: 1px; }
+
+.grid-tbl { border-collapse: separate; border-spacing: 3px; }
+.grid-tbl th { font-size: 11px; color: var(--muted); font-weight: 500; font-family: var(--mono); padding: 0 3px; }
+.gcell { width: 36px; height: 34px; text-align: center; border: 2px solid var(--border); border-radius: 6px;
+  background: var(--panel); font-family: var(--mono); font-size: 13px; }
+.gcell.inwin { background: color-mix(in srgb, var(--blue) 12%, var(--panel)); }
+.bxi { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-start; }
+.bxi-map { display: grid; gap: 3px; }
+.bxi-map .gcell { width: 30px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+.bxi-cap { font-size: 11px; color: var(--muted); font-family: var(--mono); margin-bottom: 4px; }
+.bxi-math { font-family: var(--mono); font-size: 12.5px; line-height: 1.75; white-space: nowrap;
+  min-width: 0; max-width: 100%; overflow-x: auto; }
+.bxi-math .dim { color: var(--muted); }
+.gcell.land { background: color-mix(in srgb, var(--green) 30%, var(--panel)); }
+.gcell.water { background: color-mix(in srgb, #3b82f6 10%, var(--panel)); color: var(--faint); }
+.gcell.fresh { background: color-mix(in srgb, #f59e0b 30%, var(--panel)); }
+.gcell.rotten { background: color-mix(in srgb, #7c5a2c 45%, var(--panel)); }
+.gcell.empty { color: var(--faint); }
+.gcell.bx-r { margin-right: 6px; }
+.grid-tbl td.bxr { padding-right: 6px; } .grid-tbl tr.bxb td { padding-bottom: 6px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { border: 2px solid var(--border); border-radius: 7px; padding: 2px 8px; background: var(--panel);
+  font-family: var(--mono); font-size: 12.5px; }
+.chip .ck { color: var(--muted); }
+.chip.inwin { background: color-mix(in srgb, var(--green) 18%, var(--panel)); }
+
+.seq { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.seq .end { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+.seq .it { border: 2px solid var(--border); border-radius: 7px; padding: 4px 8px; background: var(--panel);
+  font-family: var(--mono); font-size: 12.5px; }
+.seq .it.new { border-color: var(--orange); background: color-mix(in srgb, var(--orange) 22%, var(--panel)); }
+.seq .it.top { border-color: var(--blue); }
+
+.tiles { display: flex; gap: 8px; flex-wrap: wrap; }
+.tile { border: 2px solid var(--border); border-radius: 9px; padding: 6px 12px; background: var(--panel); min-width: 72px; }
+.tile .tn { font-size: 12.5px; color: var(--muted); font-family: var(--mono); }
+.tile .tv { font-size: 17px; font-weight: 650; font-family: var(--mono); }
+.tile.chg { border-color: var(--orange); outline: none; background: color-mix(in srgb, var(--orange) 16%, var(--panel)); }
+
+svg text { font-family: var(--mono); }
+svg .lbl { font-size: 11px; fill: var(--muted); }
+svg .val { font-size: 13px; fill: var(--text); font-weight: 600; }
+
+/* Middle */
+.mid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin: 12px 0; align-items: start; }
+.mid .panel { margin: 0; }
+/* Code editor: CoderPad-style Monaco dark theme (VS Code Dark+ colors), in both page themes. */
+.code { background: #1e1e1e; color: #d4d4d4; border: 1px solid #2b2b2b; border-radius: 6px; max-height: 560px;
+  overflow: auto; font-family: var(--mono); font-size: 14px; line-height: 19px; position: relative;
+  padding: 6px 0; }
+.code .ln { display: flex; white-space: pre; min-width: max-content; }
+.code .no { width: 48px; text-align: right; padding-right: 14px; color: #858585; user-select: none; flex: none; }
+.code .mk { width: 14px; color: #ffcc00; flex: none; font-size: 11px; }
+.code .tx { padding-right: 16px; }
+.code .ln.act { background: rgba(255, 238, 0, .14); box-shadow: inset 2px 0 0 #ffcc00; }
+.code .ln.act .no { color: #c6c6c6; }
+.code .ln.act.call { background: rgba(86, 156, 214, .18); box-shadow: inset 2px 0 0 #569cd6; }
+.code .ln.act.ret { background: rgba(106, 153, 85, .2); box-shadow: inset 2px 0 0 #6a9955; }
+.code .cnt { margin-left: 12px; font-size: 11px; color: #ffcc00; }
+.code .kw { color: #c586c0; }   /* control flow: if, for, return, in ... */
+.code .kd { color: #569cd6; }   /* def, class, None, True, False, self */
+.code .st { color: #ce9178; }
+.code .nm { color: #b5cea8; }
+.code .cm { color: #6a9955; }
+.code .fnn { color: #dcdcaa; }  /* function names and calls */
+.code .ty { color: #4ec9b0; }   /* classes / constructors */
+.code .vr { color: #9cdcfe; }   /* variables and parameters */
+
+.vars { max-height: 460px; overflow: auto; }
+.vgroup { margin-bottom: 10px; }
+.vtable { width: 100%; border-collapse: collapse; font-size: 14px; }
+.vtable td { border-top: 1px solid var(--border); padding: 4px 6px; vertical-align: top; }
+.vtable td.n { font-family: var(--mono); color: var(--fn); white-space: nowrap; width: 1%; }
+.vtable td.v { font-family: var(--mono); word-break: break-word; white-space: pre-wrap; }
+.vtable tr.changed td { background: color-mix(in srgb, var(--orange) 14%, transparent); }
+.vtable tr.changed td.n::after { content: " ●"; color: var(--orange); font-size: 10px; }
+.vtable .was { color: var(--muted); font-size: 12.5px; display: block; }
+.unset { color: var(--faint); font-style: italic; }
+.stack-list { list-style: none; margin: 0; padding: 0; font-family: var(--mono); font-size: 12.5px; }
+.stack-list li { padding: 3px 8px; border-left: 3px solid var(--border); margin: 2px 0; background: var(--panel2); border-radius: 0 6px 6px 0; word-break: break-word; }
+.stack-list li.cur { border-left-color: var(--orange); }
+
+/* Explanation */
+.expl h3 { font-size: 15px; color: var(--text); margin: 0 0 8px; font-weight: 600; }
+.expl .row { margin: 6px 0; }
+.expl .lab { display: inline-block; min-width: 96px; color: var(--muted); font-size: 14px; font-weight: 600; }
+.expl .row { font-size: 15px; }
+.pill { display: inline-block; padding: 0 8px; border-radius: 99px; font-weight: 700; font-size: 12.5px; }
+.pill.t { background: color-mix(in srgb, var(--green) 22%, transparent); color: var(--green); }
+.pill.f { background: color-mix(in srgb, var(--red) 18%, transparent); color: var(--red); }
+.changes { margin: 4px 0 0 0; padding-left: 18px; font-family: var(--mono); font-size: 12.5px; }
+.final-box { border: 2px solid var(--green); border-radius: 10px; padding: 10px 12px; margin-top: 8px;
+  background: color-mix(in srgb, var(--green) 8%, transparent); }
+
+/* Controls */
+.controls { position: fixed; left: 0; right: 0; bottom: 0; background: var(--panel); border-top: 1px solid var(--border);
+  z-index: 10; box-shadow: 0 -2px 10px rgba(0, 0, 0, .06); }
+.controls .wrap { display: flex; align-items: center; gap: 8px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+.controls input[type=range] { flex: 1; min-width: 160px; accent-color: var(--orange); }
+.controls .stepno { font-family: var(--mono); font-size: 12.5px; color: var(--muted); min-width: 92px; text-align: right; }
+.cx-table { width: 100%; border-collapse: collapse; }
+.cx-table td { border-top: 1px solid var(--border); padding: 8px; vertical-align: top; }
+.cx-table td.k { white-space: nowrap; color: var(--muted); width: 1%; }
+.cx-table td.o { font-family: var(--mono); font-weight: 650; white-space: nowrap; width: 1%; }
+
+@media (max-width: 900px) {
+  .mid { grid-template-columns: 1fr; }
+  .task-grid { grid-template-columns: 1fr; }
+  .code, .vars { max-height: 380px; }
+}
+@media (max-width: 560px) {
+  .controls .hide-sm { display: none; }
+  .prob-title { font-size: 17px; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs id="markers"></defs>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <h1>DSA Interview Prep<small>Watch each solution run, one line at a time</small></h1>
+    <button id="themeBtn" title="Toggle light/dark theme">Theme: auto</button>
+  </header>
+
+  <section class="panel" id="problemPanel">
+    <div class="prob-head">
+      <button id="prevProb" title="Previous problem">◀</button>
+      <select id="probSelect" aria-label="Problem"></select>
+      <button id="nextProb" title="Next problem">▶</button>
+    </div>
+    <div class="prob-title" id="probTitle"></div>
+    <div class="tier" id="probTier"></div>
+    <div class="methods" id="methods"></div>
+    <div class="task" id="taskText"></div>
+    <details class="more" id="detailsBox"><summary>Examples, limits and hint</summary><div class="task-grid" id="taskGrid"></div></details>
+    <details class="more" id="ideaBox"><summary>Key idea (spoiler)</summary><div class="task" id="ideaText"></div></details>
+    <div class="examples" id="exampleBtns"></div>
+    <div class="io">
+      <div class="k">Input</div><div class="v" id="ioInput"></div>
+      <div class="k">Expected</div><div class="v" id="ioExpected"></div>
+      <div class="k">Output</div><div class="v" id="ioOutput"></div>
+    </div>
+  </section>
+
+  <section class="mid">
+    <div class="panel">
+      <h2>Code <span style="flex:1"></span><span class="mono" style="font-size:13px;font-weight:400;color:var(--muted)" id="codeInfo"></span></h2>
+      <div class="code" id="code"></div>
+    </div>
+    <div class="panel">
+      <h2>Picture</h2>
+      <div class="viz-grid" id="viz"></div>
+      <details class="more"><summary>What the colors mean</summary>
+        <div class="legend">
+          <span><i class="sw orange"></i>being worked on now</span>
+          <span><i class="sw blue"></i>selected</span>
+          <span><i class="sw yellow"></i>waiting</span>
+          <span><i class="sw green"></i>done</span>
+          <span><i class="sw gray"></i>not reached yet</span>
+          <span><i class="sw red"></i>conflict</span>
+          <span><i class="sw purple"></i>second pointer</span>
+          <span><i class="sw" style="border-style:dashed;border-color:var(--orange)"></i>just changed</span>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="mid">
+    <div class="panel expl" id="explPanel">
+      <h2>What just happened</h2>
+      <div id="expl"></div>
+    </div>
+    <div class="panel">
+      <h2>Variables <span style="flex:1"></span><span style="font-size:13.5px;font-weight:400;color:var(--muted)">after the highlighted line</span></h2>
+      <div class="vars" id="vars"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Complexity</h2>
+    <div id="complexity"></div>
+  </section>
+
+  <details class="more"><summary>About this page</summary>
+    <p class="note">Each step was recorded while the notebook's Python solution ran, so the highlighted line, variables
+      and pictures show what really happened. To add your own input, edit <code>SPECS</code> in
+      <code>visualizer/build_visualizer.py</code> and run <code>python3 visualizer/build_visualizer.py</code>.</p>
+  </details>
+</div>
+
+<div class="controls">
+  <div class="wrap">
+    <button id="resetBtn" title="Reset (Home)">⏮ Start</button>
+    <button id="prevBtn" title="Previous line (←)">◀ Prev</button>
+    <button id="playBtn" title="Play / pause (Space)">▶ Play</button>
+    <button id="nextBtn" title="Next line (→)">Next ▶</button>
+    <select id="speedSel" aria-label="Speed">
+      <option value="1300">Slow</option>
+      <option value="650" selected>Normal</option>
+      <option value="220">Fast</option>
+    </select>
+    <input type="range" id="slider" min="0" max="0" value="0" aria-label="Progress">
+    <span class="stepno" id="stepNo"></span>
+    <button id="loopBtn" class="hide-sm" title="Jump to the main loop">Skip setup</button>
+    <button id="endBtn" title="Final result (End)">Result ⏭</button>
+  </div>
+</div>
+
+<script id="data" type="application/json">/*__DATA__*/null</script>
+<script>
+'use strict';
+// ── Data and state ────────────────────────────────────────────────────────────
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const COLORS = ['orange', 'green', 'blue', 'yellow', 'gray', 'red', 'purple'];
+const S = { p: 0, e: 0, i: 0, frames: [], timer: null, prob: null, ex: null, calls: null, names: null };
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+(function buildMarkers() {
+  $('markers').innerHTML = COLORS.map(c =>
+    `<marker id="ah-${c}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">` +
+    `<path d="M0,0 L10,5 L0,10 z" style="fill:var(--${c})"/></marker>`).join('');
+})();
+
+// ── Value helpers ─────────────────────────────────────────────────────────────
+function isObj(v) { return v !== null && typeof v === 'object' && !Array.isArray(v); }
+function items(v) {
+  if (v === undefined || v === null) return null;
+  if (typeof v === 'string') return v.split('');
+  if (Array.isArray(v)) return v;
+  if (isObj(v)) {
+    if ('$t' in v) return v.$t;
+    if ('$q' in v) return v.$q;
+    if ('$s' in v) return v.$s;
+  }
+  return null;
+}
+function num(v) {
+  if (typeof v === 'number') return v;
+  if (typeof v === 'boolean') return v ? 1 : 0;
+  if (isObj(v) && '$f' in v) return v.$f === 'inf' ? Infinity : v.$f === '-inf' ? -Infinity : parseFloat(v.$f);
+  return NaN;
+}
+function key(v) { return JSON.stringify(v); }
+function nodeLabel(oid, objs) {
+  const o = objs && objs[oid];
+  return o ? `⟨${fmt(o.f.val, objs)}⟩#${oid}` : `⟨#${oid}⟩`;
+}
+function fmt(v, objs, d = 0) {
+  if (v === undefined) return '—';
+  if (v === null) return 'None';
+  if (v === true) return 'True';
+  if (v === false) return 'False';
+  if (typeof v === 'number') return String(v);
+  if (typeof v === 'string') return "'" + v + "'";
+  if (d > 6) return '…';
+  const f = x => fmt(x, objs, d + 1);
+  if (Array.isArray(v)) return '[' + v.map(f).join(', ') + ']';
+  if ('$f' in v) return v.$f;
+  if ('$t' in v) return '(' + v.$t.map(f).join(', ') + (v.$t.length === 1 ? ',' : '') + ')';
+  if ('$q' in v) return 'deque([' + v.$q.map(f).join(', ') + '])';
+  if ('$s' in v) return v.$s.length ? '{' + v.$s.map(f).join(', ') + '}' : 'set()';
+  if ('$d' in v) {
+    const inner = v.$d.map(([k, x]) => f(k) + ': ' + f(x)).join(', ');
+    if (v.k === 'Counter') return 'Counter({' + inner + '})';
+    if (v.k === 'defaultdict') return 'defaultdict({' + inner + '})';
+    return '{' + inner + '}';
+  }
+  if ('$r' in v) return nodeLabel(v.$r, objs);
+  if ('$x' in v) return '<' + v.$x + '>';
+  return JSON.stringify(v);
+}
+function cellText(v, objs) {
+  if (typeof v === 'string') return v === '' ? "''" : v;
+  return fmt(v, objs);
+}
+function refsIn(v, out = new Set()) {
+  if (Array.isArray(v)) v.forEach(x => refsIn(x, out));
+  else if (isObj(v)) {
+    if ('$r' in v) out.add(String(v.$r));
+    for (const k of ['$t', '$q', '$s']) if (k in v) v[k].forEach(x => refsIn(x, out));
+    if ('$d' in v) v.$d.forEach(([a, b]) => { refsIn(a, out); refsIn(b, out); });
+  }
+  return out;
+}
+function lookup(fr, name) {
+  if (!fr) return undefined;
+  if (name in fr.dv) return fr.dv[name];
+  if (name in fr.loc) return fr.loc[name];
+  if (name in fr.out) return fr.out[name];
+  return undefined;
+}
+function intOf(fr, name) {
+  const v = lookup(fr, name);
+  return typeof v === 'number' && Number.isInteger(v) ? v : null;
+}
+function atom(v, objs) {
+  if (typeof v === 'number' || typeof v === 'string') return String(v);
+  if (isObj(v) && '$r' in v) return 'r' + v.$r;
+  return null;
+}
+function pairOf(v) {
+  const it = items(v);
+  if (it && it.length === 2 && typeof it[0] === 'number' && typeof it[1] === 'number') return it;
+  return null;
+}
+function pairsOf(v) {
+  const single = pairOf(v);
+  if (single) return [single];
+  const it = items(v);
+  return it ? it.map(pairOf).filter(Boolean) : [];
+}
+
+// ── Trace reconstruction ──────────────────────────────────────────────────────
+function reconstruct(ex) {
+  const frames = [];
+  let loc = {}, out = {}, dv = {}, objs = {}, stack = [];
+  const iter = {}, count = {};
+  const apply = (base, add, rem) => {
+    const next = Object.assign({}, base, add || {});
+    (rem || []).forEach(n => delete next[n]);
+    return next;
+  };
+  for (const enc of ex.frames) {
+    loc = apply(loc, enc.lv, enc.lvx);
+    out = apply(out, enc.ov, enc.ovx);
+    dv = apply(dv, enc.dv, enc.dvx);
+    if (enc.ob) objs = Object.assign({}, objs, enc.ob);
+    if (enc.st) stack = enc.st;
+    if (enc.cond && enc.cond.kind === 'for') iter[enc.l] = enc.cond.ok ? (iter[enc.l] || 0) + 1 : 0;
+    count[enc.l] = (count[enc.l] || 0) + 1;
+    frames.push({
+      k: enc.k, l: enc.l, f: enc.f, fn: enc.fn, ofn: enc.ofn || '', loc, out, dv, objs, stack,
+      cond: enc.cond, calc: enc.calc, ret: enc.ret, callee: enc.callee,
+      iter: Object.assign({}, iter), count: count[enc.l],
+      changed: new Set([...Object.keys(enc.lv || {}), ...Object.keys(enc.ov || {})]),
+      changedObjs: new Set(Object.keys(enc.ob || {})),
+    });
+  }
+  return frames;
+}
+function buildCallTree(frames, exclude) {
+  const nodes = {}, roots = [];
+  frames.forEach((fr, i) => {
+    if (fr.k === 'call' && !exclude.includes(fr.fn)) {
+      const top = fr.stack[fr.stack.length - 1];
+      let parent = null;
+      for (let j = fr.stack.length - 2; j >= 0; j--) {
+        if (nodes[fr.stack[j][0]]) { parent = fr.stack[j][0]; break; }
+      }
+      // Box label drops parameter names to fit; the hover title keeps them.
+      const bare = top[2].split(', ').map(a => a.replace(/^\w+=/, '')).join(', ');
+      const node = { id: fr.f, label: `${top[1]}(${bare})`, full: `${top[1]}(${top[2]})`, start: i, end: null, ret: undefined, kids: [] };
+      nodes[fr.f] = node;
+      if (parent) nodes[parent].kids.push(node); else roots.push(node);
+    }
+    if (fr.k === 'ret' && nodes[fr.f] && nodes[fr.f].end === null) {
+      nodes[fr.f].end = i;
+      nodes[fr.f].ret = fr.ret;
+    }
+  });
+  let leaf = 0, depthMax = 0;
+  const place = (n, d) => {
+    n.d = d; depthMax = Math.max(depthMax, d);
+    if (!n.kids.length) { n.x = leaf++; return; }
+    n.kids.forEach(k => place(k, d + 1));
+    n.x = (n.kids[0].x + n.kids[n.kids.length - 1].x) / 2;
+  };
+  roots.forEach(r => place(r, 0));
+  return { nodes, roots, leaves: leaf, depth: depthMax };
+}
+function localNames(frames) {
+  const names = {};
+  frames.forEach(fr => {
+    const list = names[fr.f] || (names[fr.f] = []);
+    Object.keys(fr.loc).forEach(n => { if (!list.includes(n)) list.push(n); });
+  });
+  return names;
+}
+
+// ── Panel renderers ───────────────────────────────────────────────────────────
+function panelArray(p, fr, prev) {
+  const v = lookup(fr, p.v);
+  const arr = items(v);
+  if (!arr) return `<div class="empty">${esc(p.v)} is not assigned yet</div>`;
+  if (!arr.length) return `<div class="empty">${esc(p.v)} = ${esc(fmt(v, fr.objs))} (empty)</div>`;
+  const parr = items(lookup(prev, p.v)) || [];
+  const idxOf = name => {
+    const val = lookup(fr, name);
+    if (val === undefined || val === null) return null;
+    if (p.by_value) { const k = arr.findIndex(x => key(x) === key(val)); return k < 0 ? null : k; }
+    return typeof val === 'number' && Number.isInteger(val) ? val : null;
+  };
+  const ptrs = {};
+  const state = {};
+  (p.ptr || []).forEach(([name, color]) => {
+    const k = idxOf(name);
+    if (k !== null && k >= 0 && k < arr.length) {
+      (ptrs[k] = ptrs[k] || []).push([name, color]);
+      if (!state[k]) state[k] = color;
+    }
+  });
+  (p.focus_idx || []).forEach(([name, color]) => {
+    const k = intOf(fr, name);
+    if (k !== null && !state[k]) state[k] = color;
+  });
+  (p.focus || []).forEach(([name, color]) => {
+    const val = lookup(fr, name);
+    if (val === undefined) return;
+    const k = arr.findIndex(x => key(x) === key(val));
+    if (k >= 0 && !state[k]) state[k] = color;
+  });
+  let cur = null;
+  if (p.iter && fr.iter[p.iter]) cur = fr.iter[p.iter] - 1;
+  const pend = new Set((items(lookup(fr, p.pend)) || []).filter(x => typeof x === 'number'));
+  let lo = null, hi = null;
+  if (p.win) { lo = idxOf(p.win[0]); hi = idxOf(p.win[1]); }
+  const nums = arr.map(num);
+  const maxv = p.bars ? Math.max(1, ...nums.filter(Number.isFinite).map(Math.abs)) : 1;
+  let html = '<div class="scroll-x"><div class="arr">';
+  arr.forEach((x, k) => {
+    if (p.hide_zero && x === 0 && !state[k]) return;
+    let cls = 'box';
+    if (cur !== null && k === cur) cls += ' st-orange';
+    else if (state[k]) cls += ' st-' + state[k];
+    else if (pend.has(k)) cls += ' st-yellow';
+    else if (cur !== null && k < cur) cls += ' st-green';
+    if (lo !== null && hi !== null) {
+      if (k >= lo && k <= hi) cls += ' inwin'; else if (p.shade) cls += ' out';
+    }
+    if (prev && parr.length === arr.length && key(parr[k]) !== key(x)) cls += ' chg';
+    const idx = p.alpha ? String.fromCharCode(p.alpha.charCodeAt(0) + k) : k;
+    const bar = p.bars && Number.isFinite(nums[k]) ? `<div class="bar" style="height:${Math.round(4 + 70 * Math.abs(nums[k]) / maxv)}px"></div>` : '';
+    const lab = (ptrs[k] || []).map(([n, c]) => `<span class="ptr c-${c}">${esc(n)}</span>`).join('');
+    html += `<div class="cell">${bar}<div class="${cls}">${esc(cellText(x, fr.objs))}</div><div class="idx">${esc(idx)}</div><div class="ptrs">${lab}</div></div>`;
+  });
+  html += '</div></div>';
+  const legend = [];
+  if (cur !== null) legend.push(`<span class="c-orange">orange = current item (iteration ${cur + 1})</span>`);
+  if (lo !== null && hi !== null) legend.push(`window [${esc(p.win[0])}..${esc(p.win[1])}] = [${lo}..${hi}]`);
+  if (legend.length) html += `<div class="note" style="margin-top:2px">${legend.join(' · ')}</div>`;
+  return html;
+}
+
+function panelGrid(p, fr, prev) {
+  const v = lookup(fr, p.v);
+  const rows = items(v);
+  if (!rows) return `<div class="empty">${esc(p.v)} is not assigned yet</div>`;
+  const grid = rows.map(r => items(r) || [r]);
+  const pgrid = (items(lookup(prev, p.v)) || []).map(r => items(r) || [r]);
+  const state = {}, marks = {};
+  (p.cells || []).forEach(([name, color]) => {
+    pairsOf(lookup(fr, name)).forEach(([r, c]) => {
+      const k = r + ',' + c;
+      if (!state[k]) state[k] = color;
+      if (!(marks[k] = marks[k] || []).includes(color)) marks[k].push(color);
+    });
+  });
+  // p.stack: a cell marked by several names gets a diagonal split fill, one band per color.
+  const splitFill = colors => {
+    const w = 100 / colors.length;
+    const stops = colors.map((c, n) => {
+      const tint = `color-mix(in srgb, var(--${c}) 45%, var(--panel))`;
+      return `${tint} ${(n * w).toFixed(1)}% ${((n + 1) * w).toFixed(1)}%`;
+    });
+    return `background:linear-gradient(135deg, ${stops.join(', ')});`;
+  };
+  let hasSplit = false;
+  let region = null;
+  if (p.region) {
+    const [t, b, l, r] = p.region.map(n => intOf(fr, n));
+    if ([t, b, l, r].every(x => x !== null)) region = { t, b, l, r };
+  }
+  const done = new Set((items(lookup(fr, p.done)) || []).map(key));
+  const rowL = p.rowL ? items(lookup(fr, p.rowL)) || [] : null;
+  const colL = p.colL ? items(lookup(fr, p.colL)) || [] : null;
+  let html = '<div class="scroll-x"><table class="grid-tbl"><tr><th></th>';
+  const width = Math.max(...grid.map(r => r.length));
+  for (let c = 0; c < width; c++) html += `<th>${c}${colL ? '<br>' + esc(colL[c] !== undefined ? colL[c] : '∅') : ''}</th>`;
+  html += '</tr>';
+  grid.forEach((row, r) => {
+    const bxb = p.boxes && (r + 1) % p.boxes === 0 && r + 1 < grid.length ? ' class="bxb"' : '';
+    html += `<tr${bxb}><th>${r}${rowL ? ' ' + esc(rowL[r] !== undefined ? rowL[r] : '∅') : ''}</th>`;
+    row.forEach((x, c) => {
+      let cls = 'gcell';
+      const k = r + ',' + c;
+      if (state[k]) cls += ' st-' + state[k];
+      else if (done.has(key(x))) cls += ' st-green';
+      else if (p.colors && p.colors[String(x)]) cls += ' ' + p.colors[String(x)];
+      if (region && r >= region.t && r <= region.b && c >= region.l && c <= region.r && !state[k]) cls += ' inwin';
+      if (pgrid[r] && pgrid[r].length === row.length && key(pgrid[r][c]) !== key(x)) cls += ' chg';
+      const bxr = p.boxes && (c + 1) % p.boxes === 0 && c + 1 < row.length ? ' class="bxr"' : '';
+      const split = p.stack && marks[k] && marks[k].length > 1;
+      if (split) hasSplit = true;
+      const fill = split ? splitFill(marks[k]) : '';
+      html += `<td${bxr}><div class="${cls}" style="display:flex;align-items:center;justify-content:center;${fill}${p.cell_width ? `width:${p.cell_width}px;` : ''}">${esc(cellText(x, fr.objs))}</div></td>`;
+    });
+    html += '</tr>';
+  });
+  html += '</table></div>';
+  const notes = (p.cells || []).filter(([n]) => lookup(fr, n) !== undefined)
+    .map(([n, c]) => `<span class="c-${c}">${esc(n)} = ${esc(fmt(lookup(fr, n), fr.objs))}</span>`);
+  if (region) notes.push(p.region_note || 'blue tint = unvisited region');
+  if (hasSplit) notes.push('split color = cell marked by more than one name');
+  if (notes.length) html += `<div class="note">${notes.join(' · ')}</div>`;
+  return html;
+}
+
+// Box index i and in-box index j → board cell: [n*(i//n) + j//n][n*(i%n) + j%n].
+function panelBoxIndex(p, fr) {
+  const i = intOf(fr, p.i), j = intOf(fr, p.j), n = p.n || 3;
+  if (i === null || j === null) return `<div class="empty">${esc(p.i)} and ${esc(p.j)} are not assigned yet</div>`;
+  const qi = Math.floor(i / n), ri = i % n, qj = Math.floor(j / n), rj = j % n;
+  const r0 = n * qi, c0 = n * ri, row = r0 + qj, col = c0 + rj;
+  const mini = (sel, color, cap) => {
+    let cells = '';
+    for (let k = 0; k < n * n; k++) cells += `<div class="gcell${k === sel ? ' st-' + color : ''}">${k}</div>`;
+    return `<div><div class="bxi-cap">${cap}</div><div class="bxi-map" style="grid-template-columns:repeat(${n},30px)">${cells}</div></div>`;
+  };
+  const rows = items(lookup(fr, p.v)) || [];
+  const cellv = rows[row] !== undefined ? (items(rows[row]) || [])[col] : undefined;
+  const digit = cellv === undefined ? '' : ` = <b class="c-${p.color || 'purple'}">${esc(cellText(cellv, fr.objs))}</b>`;
+  const I = `<span class="c-blue">${i}</span>`, J = `<span class="c-orange">${j}</span>`;
+  const math = `<div class="bxi-math">` +
+    `<div><span class="dim">box ${esc(p.i)} top-left</span> = (${n}·(${I}//${n}), ${n}·(${I}%${n})) = (${r0}, ${c0})</div>` +
+    `<div><span class="dim">offset of ${esc(p.j)} in box</span> = (${J}//${n}, ${J}%${n}) = (${qj}, ${rj})</div>` +
+    `<div>row = ${r0} + ${qj} = <b>${row}</b> · col = ${c0} + ${rj} = <b>${col}</b></div>` +
+    `<div>${esc(p.v)}[${row}][${col}]${digit}</div></div>`;
+  return `<div class="bxi">${mini(i, 'blue', `box ${esc(p.i)} = ${i}`)}${mini(j, 'orange', `cell ${esc(p.j)} = ${j} in box`)}${math}</div>` +
+    `<div class="note">Boxes and cells inside a box are both numbered row-major, left to right then top to bottom.</div>`;
+}
+
+function panelMap(p, fr, prev) {
+  const v = lookup(fr, p.v);
+  if (v === undefined) return `<div class="empty">${esc(p.v)} is not assigned yet</div>`;
+  const pv = lookup(prev, p.v);
+  const isSet = isObj(v) && '$s' in v;
+  const entries = isObj(v) && '$d' in v ? v.$d : (items(v) || []).map((x, k) => isSet ? [x, undefined] : [k, x]);
+  const pmap = {};
+  if (pv !== undefined) {
+    const pe = isObj(pv) && '$d' in pv ? pv.$d : (items(pv) || []).map((x, k) => isSet ? [x, undefined] : [k, x]);
+    pe.forEach(([k, x]) => { pmap[key(k)] = key(x); });
+  }
+  if (!entries.length) return `<div class="empty">${esc(fmt(v, fr.objs))} (empty)</div>`;
+  const focus = {};
+  (p.focus || []).forEach(([name, color]) => {
+    const fv = lookup(fr, name);
+    if (fv !== undefined && !focus[key(fv)]) focus[key(fv)] = color;
+  });
+  let lo = null, hi = null;
+  if (p.range) { lo = intOf(fr, p.range[0]); hi = intOf(fr, p.range[1]); }
+  let html = '<div class="chips">';
+  entries.forEach(([k, x]) => {
+    let cls = 'chip';
+    if (focus[key(k)]) cls += ' st-' + focus[key(k)];
+    else if (lo !== null && hi !== null && typeof k === 'number' && k >= lo && k < hi) cls += ' inwin';
+    if (pv !== undefined && (!(key(k) in pmap) || pmap[key(k)] !== key(x))) cls += ' chg';
+    html += `<span class="${cls}">${isSet ? esc(fmt(k, fr.objs)) : `<span class="ck">${esc(fmt(k, fr.objs))}:</span> ${esc(fmt(x, fr.objs))}`}</span>`;
+  });
+  return html + '</div>';
+}
+
+function panelSeq(p, fr, prev) {
+  const v = lookup(fr, p.v);
+  const arr = items(v);
+  if (!arr) return `<div class="empty">${esc(p.v)} is not assigned yet</div>`;
+  const parr = items(lookup(prev, p.v)) || [];
+  const pk = parr.map(key);
+  if (!arr.length) return `<div class="empty">${esc(fmt(v, fr.objs))} (empty)</div>`;
+  let html = '<div class="seq">';
+  if (p.mode === 'queue') html += '<span class="end">front ←</span>';
+  if (p.mode === 'stack') html += '<span class="end">bottom</span>';
+  arr.forEach((x, k) => {
+    let cls = 'it';
+    if (prev && (k >= parr.length || pk[k] !== key(x))) cls += ' new';
+    else if (p.mode === 'stack' && k === arr.length - 1) cls += ' top';
+    html += `<span class="${cls}">${esc(fmt(x, fr.objs))}</span>`;
+  });
+  if (p.mode === 'queue') html += '<span class="end">← back</span>';
+  if (p.mode === 'stack') html += '<span class="end">← top (push/pop here)</span>';
+  return html + '</div>';
+}
+
+function panelValues(p, fr, prev) {
+  return '<div class="tiles">' + p.vs.map(name => {
+    const v = lookup(fr, name);
+    const chg = prev && key(lookup(prev, name)) !== key(v) && v !== undefined;
+    return `<div class="tile${chg ? ' chg' : ''}"><div class="tn">${esc(name)}</div><div class="tv">${v === undefined ? '<span class="unset">unset</span>' : esc(fmt(v, fr.objs))}</div></div>`;
+  }).join('') + '</div>';
+}
+
+function svgWrap(w, h, body, id = '') {
+  return `<div class="diagram-tools"><button type="button" data-view="fit">Fit diagram</button><button type="button" data-view="detail">Full size</button><span class="note">Full size: right-drag to pan · hold right-click + scroll to zoom</span></div><div class="diagram"${id ? ` id="${id}"` : ''} tabindex="0" aria-label="Scrollable diagram"><svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img">${body}</svg></div>`;
+}
+function colorVar(c) { return `var(--${c})`; }
+function nodeCircle(x, y, r, state, label, sub) {
+  const stroke = state ? colorVar(state) : 'var(--gray)';
+  const fill = state ? `color-mix(in srgb, var(--${state}) 24%, var(--panel))` : 'var(--panel)';
+  return `<circle cx="${x}" cy="${y}" r="${r}" style="fill:${fill};stroke:${stroke};stroke-width:2.5"/>` +
+    `<text x="${x}" y="${y + 4.5}" text-anchor="middle" class="val">${esc(label)}</text>` +
+    (sub ? `<text x="${x}" y="${y + r + 13}" text-anchor="middle" class="lbl">${esc(sub)}</text>` : '');
+}
+function arrow(x1, y1, x2, y2, color, opts = {}) {
+  const r = opts.r || 0, dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
+  const sx = x1 + dx / len * r, sy = y1 + dy / len * r, ex = x2 - dx / len * r, ey = y2 - dy / len * r;
+  const dash = opts.dash ? ' stroke-dasharray="5 4"' : '';
+  const head = opts.head === false ? '' : ` marker-end="url(#ah-${color})"`;
+  const w = opts.w || 2;
+  if (opts.orthogonal) {
+    const midY = (sy + ey) / 2;
+    return `<path d="M${sx},${sy} V${midY} H${ex} V${ey}" fill="none" style="stroke:${colorVar(color)}" stroke-width="${w}" stroke-linejoin="round"${dash}${head}/>`;
+  }
+  if (opts.bend) {
+    const mx = (sx + ex) / 2 - dy / len * opts.bend, my = (sy + ey) / 2 + dx / len * opts.bend;
+    return `<path d="M${sx},${sy} Q${mx},${my} ${ex},${ey}" fill="none" style="stroke:${colorVar(color)}" stroke-width="${w}"${dash}${head}/>`;
+  }
+  return `<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" style="stroke:${colorVar(color)}" stroke-width="${w}"${dash}${head}/>`;
+}
+function varLabels(fr) {
+  const labels = {};
+  const add = (scope) => Object.entries(scope).forEach(([n, v]) => {
+    if (isObj(v) && '$r' in v) (labels[v.$r] = labels[v.$r] || []).push(n);
+  });
+  add(fr.out); add(fr.loc);
+  Object.keys(labels).forEach(k => { labels[k] = [...new Set(labels[k])]; });
+  return labels;
+}
+function reachable(fr) {
+  const seen = new Set();
+  const stackRefs = [...refsIn(Object.values(fr.loc)), ...refsIn(Object.values(fr.out))];
+  while (stackRefs.length) {
+    const id = stackRefs.pop();
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const o = fr.objs[id];
+    if (o) refsIn(o.f).forEach(r => stackRefs.push(r));
+  }
+  return seen;
+}
+
+function panelLinked(p, fr, prev) {
+  const ids = Object.keys(fr.objs).filter(id => fr.objs[id] && /ListNode|RandomNode/.test(fr.objs[id].t))
+    .sort((a, b) => a - b);
+  if (!ids.length) return '<div class="empty">no nodes (empty list)</div>';
+  const first = S.firstObjs;
+  const row0 = ids.filter(id => first.has(id)), row1 = ids.filter(id => !first.has(id));
+  const pos = {}, W = 92, X0 = 40;
+  const twoRows = row1.length > 0 && row0.length > 0;
+  const Y0 = 95, Y1 = 265;
+  row0.forEach((id, k) => { pos[id] = [X0 + k * W, Y0]; });
+  row1.forEach((id, k) => { pos[id] = [X0 + k * W, twoRows ? Y1 : Y0]; });
+  const live = reachable(fr), labels = varLabels(fr);
+  // Arc above the row from (x, y) to (tx, y); taller for longer jumps so arcs do not overlap.
+  const arcAbove = (x, tx, y, color, dash, extra) => {
+    const h = 30 + Math.abs(tx - x) / 5 + (extra || 0);
+    const sx = x + (tx > x ? 8 : -8), ex = tx + (tx > x ? -8 : 8);
+    return `<path d="M${sx},${y - 18} C${sx},${y - 18 - h} ${ex},${y - 18 - h} ${ex},${y - 19}" fill="none" style="stroke:var(--${color})" stroke-width="${dash ? 1.6 : 2.2}"${dash ? ' stroke-dasharray="4 3"' : ''} marker-end="url(#ah-${color})"/>`;
+  };
+  let body = '';
+  ids.forEach(id => {
+    const o = fr.objs[id];
+    const [x, y] = pos[id];
+    const nxt = o.f.next && o.f.next.$r !== undefined ? String(o.f.next.$r) : null;
+    if (nxt && pos[nxt]) {
+      const [tx, ty] = pos[nxt];
+      const color = fr.changedObjs.has(id) && prev ? 'orange' : 'gray';
+      if (ty === y && tx === x + W) body += arrow(x + 22, y, tx - 22, ty, color, { w: 2.2 });
+      else if (ty === y) body += arcAbove(x, tx, y, color, false, 0);
+      else body += arrow(x, y + (ty > y ? 18 : -18), tx, ty + (ty > y ? -18 : 18), color, { w: 2.2 });
+    }
+    const rnd = o.f.random && o.f.random.$r !== undefined ? String(o.f.random.$r) : null;
+    if (rnd && pos[rnd]) {
+      const [tx, ty] = pos[rnd];
+      if (rnd === id) body += `<path d="M${x - 8},${y - 18} C${x - 30},${y - 58} ${x + 30},${y - 58} ${x + 8},${y - 18}" fill="none" style="stroke:var(--purple)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ah-purple)"/>`;
+      else if (ty === y) body += arcAbove(x, tx, y, 'purple', true, 18);
+      else body += arrow(x, y - 18, tx, ty - 18, 'purple', { bend: 30, dash: true, w: 1.6 });
+    }
+  });
+  ids.forEach(id => {
+    const o = fr.objs[id];
+    const [x, y] = pos[id];
+    const isLive = live.has(id);
+    let state = labels[id] ? 'blue' : null;
+    if (fr.changedObjs.has(id) && prev) state = 'orange';
+    const op = isLive ? 1 : 0.35;
+    body += `<g opacity="${op}"><rect x="${x - 22}" y="${y - 18}" width="44" height="36" rx="8" style="fill:${state ? `color-mix(in srgb, var(--${state}) 22%, var(--panel))` : 'var(--panel)'};stroke:${state ? colorVar(state) : 'var(--gray)'};stroke-width:2.2"/>` +
+      `<text x="${x}" y="${y + 5}" text-anchor="middle" class="val">${esc(cellText(o.f.val, fr.objs))}</text>` +
+      `<text x="${x + 20}" y="${y + 30}" text-anchor="end" class="lbl" style="font-size:9.5px">#${id}</text></g>`;
+    // Variable labels sit below the node; arcs only run above it, so they never cross.
+    (labels[id] || []).forEach((n, k) => {
+      body += `<text x="${x}" y="${y + 44 + k * 13}" text-anchor="middle" class="lbl" style="fill:var(--blue);font-weight:700">${esc(n)}</text>`;
+    });
+    if (!isLive) body += `<text x="${x}" y="${y + 44 + (labels[id] || []).length * 13}" text-anchor="middle" class="lbl">detached</text>`;
+  });
+  const w = X0 + Math.max(row0.length, row1.length) * W;
+  const h = (twoRows ? Y1 : Y0) + 85;
+  const hasRandom = ids.some(id => fr.objs[id].t === 'RandomNode');
+  const note = '<div class="note">solid arrow = <code>next</code>' + (hasRandom ? ' · dashed purple = <code>random</code> · top row = original list, bottom row = copies' : '') + ' · blue labels = variables pointing at the node · faded = no longer reachable</div>';
+  return svgWrap(w + 20, h, body) + note;
+}
+
+function panelTree(p, fr, prev) {
+  const ids = Object.keys(fr.objs).filter(id => fr.objs[id] && fr.objs[id].t === 'TreeNode');
+  if (!ids.length) return '<div class="empty">no tree nodes (empty tree)</div>';
+  const child = new Set();
+  ids.forEach(id => ['left', 'right'].forEach(s => { const c = fr.objs[id].f[s]; if (c && c.$r !== undefined) child.add(String(c.$r)); }));
+  const roots = ids.filter(id => !child.has(id)).sort((a, b) => a - b);
+  const pos = {};
+  let order = 0, maxDepth = 0;
+  const walk = (id, d) => {
+    if (!id || pos[id]) return;
+    const o = fr.objs[id];
+    const l = o.f.left && o.f.left.$r !== undefined ? String(o.f.left.$r) : null;
+    const r = o.f.right && o.f.right.$r !== undefined ? String(o.f.right.$r) : null;
+    walk(l, d + 1);
+    pos[id] = [order++, d];
+    maxDepth = Math.max(maxDepth, d);
+    walk(r, d + 1);
+  };
+  roots.forEach(r => { walk(r, 0); order += 0.6; });
+  const hl = {};
+  (p.hl || []).forEach(([name, color]) => { const v = lookup(fr, name); if (isObj(v) && '$r' in v && !hl[v.$r]) hl[v.$r] = color; });
+  const pend = p.pend ? refsIn(lookup(fr, p.pend)) : new Set();
+  const labels = varLabels(fr);
+  const X = id => 34 + pos[id][0] * 52, Y = id => 40 + pos[id][1] * 70;
+  let body = '';
+  ids.forEach(id => ['left', 'right'].forEach(s => {
+    const c = fr.objs[id].f[s];
+    if (c && c.$r !== undefined && pos[c.$r]) body += arrow(X(id), Y(id), X(c.$r), Y(c.$r), 'gray', { r: 19, w: 2 });
+  }));
+  ids.forEach(id => {
+    let state = hl[id] || (pend.has(id) ? 'yellow' : null);
+    if (!state && fr.changedObjs.has(id) && prev) state = 'orange';
+    body += nodeCircle(X(id), Y(id), 18, state, cellText(fr.objs[id].f.val, fr.objs));
+    const names = (labels[id] || []).join(', ');
+    if (names) body += `<text x="${X(id)}" y="${Y(id) - 23}" text-anchor="middle" class="lbl" style="fill:var(--blue);font-weight:700">${esc(names)}</text>`;
+  });
+  const w = 70 + order * 52, h = 80 + maxDepth * 70;
+  return svgWrap(w, h, body) + `<div class="note">orange = node being processed · yellow = waiting on ${esc(p.pend || 'stack')} · labels show which variables point at a node</div>`;
+}
+
+function layoutGraph(g, w, h) {
+  const nodes = g.nodes.map(String);
+  const pos = {};
+  let layered = false;
+  if (g.directed) {
+    const indeg = {}, adj = {};
+    nodes.forEach(n => { indeg[n] = 0; adj[n] = []; });
+    g.edges.forEach(([u, v]) => { adj[String(u)].push(String(v)); indeg[String(v)]++; });
+    const level = {}, queue = nodes.filter(n => indeg[n] === 0);
+    queue.forEach(n => { level[n] = 0; });
+    let seen = 0;
+    const deg = Object.assign({}, indeg);
+    while (queue.length) {
+      const n = queue.shift(); seen++;
+      adj[n].forEach(m => { level[m] = Math.max(level[m] || 0, level[n] + 1); if (--deg[m] === 0) queue.push(m); });
+    }
+    if (seen === nodes.length) {
+      layered = true;
+      const cols = {};
+      nodes.forEach(n => { (cols[level[n]] = cols[level[n]] || []).push(n); });
+      const L = Object.keys(cols).length;
+      Object.entries(cols).forEach(([lv, list]) => list.forEach((n, k) => {
+        pos[n] = [60 + lv * Math.max(110, (w - 120) / Math.max(1, L - 1)), (h / (list.length + 1)) * (k + 1)];
+      }));
+    }
+  }
+  if (!layered) {
+    const R = Math.min(w, h) / 2 - 40, cx = w / 2, cy = h / 2;
+    nodes.forEach((n, k) => {
+      const a = -Math.PI / 2 + 2 * Math.PI * k / nodes.length;
+      pos[n] = nodes.length === 1 ? [cx, cy] : [cx + R * Math.cos(a), cy + R * Math.sin(a)];
+    });
+  }
+  return pos;
+}
+// Keep graph edges and their weight labels clear of unrelated nodes.
+function graphEdgeBend(a, b, pos, preferred, w, h, weighted) {
+  const [x1, y1] = pos[a], [x2, y2] = pos[b];
+  const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
+  const sx = x1 + dx / len * 21, sy = y1 + dy / len * 21;
+  const ex = x2 - dx / len * 21, ey = y2 - dy / len * 21;
+  const others = Object.entries(pos).filter(([id]) => id !== a && id !== b);
+  const clearance = bend => {
+    const cx = (sx + ex) / 2 - dy / len * bend;
+    const cy = (sy + ey) / 2 + dx / len * bend;
+    let margin = Infinity;
+    for (let i = 0; i <= 80; i++) {
+      const t = i / 80, u = 1 - t;
+      const x = u * u * sx + 2 * u * t * cx + t * t * ex;
+      const y = u * u * sy + 2 * u * t * cy + t * t * ey;
+      margin = Math.min(margin, x - 6, w - x - 6, y - 6, h - y - 6);
+      others.forEach(([, [nx, ny]]) => { margin = Math.min(margin, Math.hypot(x - nx, y - ny) - 29); });
+    }
+    if (weighted) {
+      const offset = bend / 2 + (bend < 0 ? -12 : 12);
+      const x = (x1 + x2) / 2 - dy / len * offset;
+      const y = (y1 + y2) / 2 + dx / len * offset;
+      margin = Math.min(margin, x - 18, w - x - 18, y - 12, h - y - 12);
+      others.forEach(([, [nx, ny]]) => { margin = Math.min(margin, Math.hypot(x - nx, y - ny) - 42); });
+    }
+    return margin;
+  };
+  // Opposite directed edges keep their separate lanes.
+  const candidates = preferred ? [preferred, 70, 110, 150, 190] : [0, 70, -70, 110, -110, 150, -150, 190, -190];
+  let best = preferred, bestMargin = -Infinity;
+  for (const bend of candidates) {
+    const margin = clearance(bend);
+    if (margin >= 0) return bend;
+    if (margin > bestMargin) { best = bend; bestMargin = margin; }
+  }
+  return best;
+}
+function collectAtoms(v, pick, objs) {
+  const out = new Set();
+  const arr = items(v);
+  if (arr) arr.forEach(x => {
+    const it = items(x);
+    const y = pick !== null && pick !== undefined && it ? it[pick] : x;
+    const a = atom(y, objs);
+    if (a !== null) out.add(a);
+  });
+  else if (isObj(v) && '$d' in v) v.$d.forEach(([k]) => { const a = atom(k, objs); if (a !== null) out.add(a); });
+  return out;
+}
+function panelGraph(p, fr, prev) {
+  const g = S.ex.graph;
+  const L = g.nodes.length;
+  const w = Math.max(360, Math.min(760, 140 + L * 80)), h = L <= 2 ? 170 : 290;
+  const pos = layoutGraph(g, w, h);
+  const st = {};
+  const mark = (set, color) => set.forEach(n => { if (!st[n]) st[n] = color; });
+  (p.cur || []).forEach(n => { const a = atom(lookup(fr, n), fr.objs); if (a !== null && !st[a]) st[a] = 'orange'; });
+  (p.act || []).forEach(n => { const v = lookup(fr, n); const a = atom(v, fr.objs); if (a !== null) mark([a], 'blue'); else mark(collectAtoms(v, null, fr.objs), 'blue'); });
+  (p.pend || []).forEach(([n, pick]) => mark(collectAtoms(lookup(fr, n), pick, fr.objs), 'yellow'));
+  (p.done || []).forEach(n => mark(collectAtoms(lookup(fr, n), null, fr.objs), 'green'));
+  const ecur = new Set();
+  (p.ecur || []).forEach(([a, b]) => {
+    const u = atom(lookup(fr, a), fr.objs), v = atom(lookup(fr, b), fr.objs);
+    if (u !== null && v !== null) { ecur.add(u + '>' + v); if (!g.directed) ecur.add(v + '>' + u); }
+  });
+  let built = null;
+  if (p.edone && p.edone.adj) {
+    built = new Set();
+    const adj = lookup(fr, p.edone.adj);
+    if (isObj(adj) && '$d' in adj) adj.$d.forEach(([k, list]) => (items(list) || []).forEach(x => built.add(String(k) + '>' + String(x))));
+  }
+  let doneIdx = -1;
+  if (p.edone && p.edone.iter) doneIdx = (fr.iter[p.edone.iter] || 0) - 1;
+  const ekeys = new Set(g.edges.map(([u, v]) => String(u) + '>' + String(v)));
+  let body = '';
+  g.edges.forEach(([u, v, wgt], k) => {
+    const a = String(u), b = String(v);
+    if (!pos[a] || !pos[b]) return;
+    const id = a + '>' + b;
+    let color = 'gray', dash = false;
+    if (built) { if (built.has(id)) color = 'green'; else dash = true; }
+    if (p.edone && p.edone.iter && k < doneIdx) color = 'green';
+    if (ecur.has(id)) { color = 'orange'; dash = false; }
+    const preferred = g.directed && ekeys.has(b + '>' + a) ? 22 : 0;
+    const bend = a === b ? 0 : graphEdgeBend(a, b, pos, preferred, w, h, wgt !== undefined);
+    if (a === b) {
+      const [x, y] = pos[a];
+      body += `<path d="M${x - 10},${y - 18} C${x - 40},${y - 70} ${x + 40},${y - 70} ${x + 10},${y - 18}" fill="none" style="stroke:${colorVar(color)}" stroke-width="2.4" marker-end="url(#ah-${color})"/>`;
+    } else {
+      body += arrow(pos[a][0], pos[a][1], pos[b][0], pos[b][1], color, { r: 21, bend, dash, head: g.directed, w: color === 'orange' ? 3.2 : 2.2 });
+    }
+    if (wgt !== undefined) {
+      const mx = (pos[a][0] + pos[b][0]) / 2, my = (pos[a][1] + pos[b][1]) / 2;
+      const dx = pos[b][0] - pos[a][0], dy = pos[b][1] - pos[a][1], len = Math.hypot(dx, dy) || 1;
+      const offset = bend / 2 + (bend < 0 ? -12 : 12);
+      const ox = -dy / len * offset, oy = dx / len * offset;
+      body += `<rect x="${mx + ox - 15}" y="${my + oy - 9}" width="30" height="17" rx="4" style="fill:var(--panel);stroke:var(--border)"/><text x="${mx + ox}" y="${my + oy + 4}" text-anchor="middle" class="lbl" style="fill:var(--text)">${esc(fmt(wgt))}</text>`;
+    }
+  });
+  g.nodes.forEach(n => { const k = String(n); body += nodeCircle(pos[k][0], pos[k][1], 20, st[k] || null, String(n)); });
+  let note = 'orange = current · blue = active · yellow = queued · green = done/visited';
+  if (built) note += ' · dashed = edge not added yet, green = edge in the graph';
+  else if (p.edone && p.edone.iter) note += ' · green edges = already processed';
+  return svgWrap(w, h, body) + `<div class="note">${note}</div>`;
+}
+
+function panelObjGraph(p, fr, prev) {
+  const ids = Object.keys(fr.objs).filter(id => fr.objs[id] && fr.objs[id].t === 'GraphNode').sort((a, b) => a - b);
+  if (!ids.length) return '<div class="empty">no graph nodes</div>';
+  const orig = ids.filter(id => S.firstObjs.has(id)), clones = ids.filter(id => !S.firstObjs.has(id));
+  const w = 620, h = 250, pos = {};
+  const place = (list, cx) => list.forEach((id, k) => {
+    const a = -Math.PI / 2 + 2 * Math.PI * k / Math.max(1, list.length), R = list.length === 1 ? 0 : 80;
+    pos[id] = [cx + R * Math.cos(a), 125 + R * Math.sin(a)];
+  });
+  place(orig, 150); place(clones, 470);
+  const hl = {};
+  (p.hl || []).forEach(([n, c]) => { const v = lookup(fr, n); if (isObj(v) && '$r' in v && !hl[v.$r]) hl[v.$r] = c; });
+  let body = `<text x="150" y="16" text-anchor="middle" class="lbl">original graph</text><text x="470" y="16" text-anchor="middle" class="lbl">clone (built so far)</text>`;
+  const edges = new Set();
+  ids.forEach(id => (items(fr.objs[id].f.neighbors) || []).forEach(nb => { if (nb && nb.$r !== undefined) edges.add(id + '>' + nb.$r); }));
+  edges.forEach(e => {
+    const [a, b] = e.split('>');
+    if (!pos[a] || !pos[b]) return;
+    const color = fr.changedObjs.has(a) && prev && !S.firstObjs.has(a) ? 'orange' : 'gray';
+    body += arrow(pos[a][0], pos[a][1], pos[b][0], pos[b][1], color, { r: 21, bend: edges.has(b + '>' + a) ? 14 : 0, w: 2 });
+  });
+  ids.forEach(id => body += nodeCircle(pos[id][0], pos[id][1], 20, hl[id] || null, cellText(fr.objs[id].f.val, fr.objs), '#' + id));
+  return svgWrap(w, h, body) + '<div class="note">arrows are <code>neighbors</code> entries; an undirected edge appears as a pair of curved arrows</div>';
+}
+
+function panelIntervals(p, fr, prev) {
+  const rows = p.rows.map(([name, label]) => [label, (items(lookup(fr, name)) || []).map(pairOf).filter(Boolean), name]);
+  const cs = p.cur ? lookup(fr, p.cur[0]) : undefined, ce = p.cur ? lookup(fr, p.cur[1]) : undefined;
+  const cur = typeof cs === 'number' && typeof ce === 'number' ? [cs, ce] : null;
+  const [lo, hi] = S.axis[p.rows.map(r => r[0]).join('|')] || [0, 10];
+  const W = 560, X = v => 90 + (v - lo) / Math.max(1, hi - lo) * (W - 110);
+  let y = 26, body = '';
+  const tick = Math.max(1, Math.ceil((hi - lo) / 12));
+  for (let t = Math.floor(lo); t <= hi; t += tick) body += `<line x1="${X(t)}" y1="14" x2="${X(t)}" y2="9999" style="stroke:var(--border)" stroke-width="1"/><text x="${X(t)}" y="11" text-anchor="middle" class="lbl">${t}</text>`;
+  if (cur) {
+    body += `<text x="4" y="${y + 13}" class="lbl" style="fill:var(--orange)">current</text><rect x="${X(cur[0])}" y="${y}" width="${Math.max(3, X(cur[1]) - X(cur[0]))}" height="16" rx="4" style="fill:color-mix(in srgb, var(--orange) 40%, var(--panel));stroke:var(--orange)" stroke-width="2"/>`;
+    y += 28;
+  }
+  rows.forEach(([label, list, name]) => {
+    body += `<text x="4" y="${y + 13}" class="lbl">${esc(label)}</text>`;
+    if (!list.length) { body += `<text x="${X(lo)}" y="${y + 13}" class="lbl">(empty)</text>`; y += 24; }
+    list.forEach(([s, e], k) => {
+      const isCur = cur && s === cur[0] && e === cur[1];
+      const color = isCur ? 'orange' : name === 'res' ? 'green' : name.startsWith('new') ? 'blue' : 'gray';
+      body += `<rect x="${X(s)}" y="${y}" width="${Math.max(3, X(e) - X(s))}" height="16" rx="4" style="fill:color-mix(in srgb, var(--${color}) 30%, var(--panel));stroke:var(--${color})" stroke-width="2"/><text x="${X(e) + 4}" y="${y + 12}" class="lbl">[${s}, ${e}]</text>`;
+      y += 22;
+    });
+    y += 8;
+  });
+  (p.marks || []).forEach(name => {
+    const m = num(lookup(fr, name));
+    if (Number.isFinite(m)) body += `<line x1="${X(m)}" y1="16" x2="${X(m)}" y2="${y}" style="stroke:var(--purple)" stroke-width="2" stroke-dasharray="5 4"/><text x="${X(m) + 3}" y="${y + 12}" class="lbl" style="fill:var(--purple)">${esc(name)} = ${m}</text>`;
+  });
+  return svgWrap(W + 40, y + 20, body.replace(/9999/g, String(y)));
+}
+
+function panelPoints(p, fr, prev) {
+  const pts = (items(lookup(fr, p.v)) || []).map(pairOf).filter(Boolean);
+  const done = new Set((items(lookup(fr, p.done)) || []).map(x => key(items(x))));
+  const cx = lookup(fr, p.cur[0]), cy = lookup(fr, p.cur[1]);
+  const M = Math.max(2, ...pts.map(([x, y]) => Math.max(Math.abs(x), Math.abs(y)))) + 1;
+  const S2 = 240, X = v => S2 / 2 + v / M * (S2 / 2 - 14), Y = v => S2 / 2 - v / M * (S2 / 2 - 14);
+  let body = `<line x1="0" y1="${S2 / 2}" x2="${S2}" y2="${S2 / 2}" style="stroke:var(--border)"/><line x1="${S2 / 2}" y1="0" x2="${S2 / 2}" y2="${S2}" style="stroke:var(--border)"/>`;
+  body += `<circle cx="${X(0)}" cy="${Y(0)}" r="4" style="fill:var(--text)"/><text x="${X(0) + 6}" y="${Y(0) + 14}" class="lbl">origin</text>`;
+  pts.forEach(([x, y]) => {
+    const isCur = cx === x && cy === y, isDone = done.has(key([x, y]));
+    const c = isCur ? 'orange' : isDone ? 'green' : 'gray';
+    body += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(x)}" y2="${Y(y)}" style="stroke:var(--${c})" stroke-width="1" stroke-dasharray="3 3"/>`;
+    body += `<circle cx="${X(x)}" cy="${Y(y)}" r="7" style="fill:color-mix(in srgb, var(--${c}) 40%, var(--panel));stroke:var(--${c})" stroke-width="2"/><text x="${X(x) + 9}" y="${Y(y) - 7}" class="lbl">(${x},${y}) d²=${x * x + y * y}</text>`;
+  });
+  return svgWrap(S2 + 80, S2, body) + '<div class="note">green = chosen into res · orange = current point</div>';
+}
+
+function panelHeap(p, fr, prev) {
+  const arr = items(lookup(fr, p.v));
+  if (!arr) return `<div class="empty">${esc(p.v)} is not assigned yet</div>`;
+  if (!arr.length) return `<div class="empty">${esc(p.v)} = [] (empty heap)</div>`;
+  const parr = (items(lookup(prev, p.v)) || []).map(key);
+  const depth = Math.floor(Math.log2(arr.length)) + 1;
+  const leafW = 74, W = Math.max(260, Math.pow(2, depth - 1) * leafW), body = [];
+  const posOf = k => { const d = Math.floor(Math.log2(k + 1)), idx = k + 1 - Math.pow(2, d), n = Math.pow(2, d); return [W * (idx + 0.5) / n, 30 + d * 62]; };
+  arr.forEach((x, k) => { if (k > 0) { const [x1, y1] = posOf(Math.floor((k - 1) / 2)), [x2, y2] = posOf(k); body.push(arrow(x1, y1, x2, y2, 'gray', { r: 20, head: false, w: 1.8 })); } });
+  arr.forEach((x, k) => {
+    const [cx, cy] = posOf(k), changed = parr[k] !== key(x);
+    const t = fmt(x, fr.objs);
+    body.push(`<rect x="${cx - 32}" y="${cy - 15}" width="64" height="30" rx="8" style="fill:${k === 0 ? 'color-mix(in srgb, var(--blue) 20%, var(--panel))' : 'var(--panel)'};stroke:${changed && prev ? 'var(--orange)' : k === 0 ? 'var(--blue)' : 'var(--gray)'}" stroke-width="2.2"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" class="val" style="font-size:${t.length > 9 ? 9.5 : 12}px">${esc(t.length > 13 ? t.slice(0, 12) + '…' : t)}</text><text x="${cx}" y="${cy - 19}" text-anchor="middle" class="lbl" style="font-size:9.5px">[${k}]</text>`);
+  });
+  return svgWrap(W, 40 + depth * 62, body.join('')) + `<div class="note">blue = heap[0] (smallest, popped next) · orange outline = changed slot · array: ${esc(fmt(arr, fr.objs))}</div>`;
+}
+
+// Boxes [x1, y1, x2, y2] and/or points [x, y, ...] on a y-up plane (topic 15).
+// p.hl names an index or a shape value; p.keep lists kept indices; p.group gives a cluster id per
+// index; p.labels gives a per-index label; p.cell draws dashed hash-grid lines every p.cell units.
+function panelPlane(p, fr, prev) {
+  const name = p.boxes || p.points;
+  const raw = items(lookup(fr, name));
+  if (!raw) return `<div class="empty">${esc(name)} is not assigned yet</div>`;
+  if (!raw.length) return `<div class="empty">${esc(name)} is empty</div>`;
+  const shapes = raw.map(s => (items(s) || []).map(num));
+  const xs = [], ys = [];
+  shapes.forEach(s => {
+    if (p.boxes) { xs.push(s[0], s[2]); ys.push(s[1], s[3]); } else { xs.push(s[0]); ys.push(s[1]); }
+  });
+  const pad = Math.max(0.5, 0.08 * Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)));
+  const x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad;
+  const s = Math.min(460 / (x1 - x0), 300 / (y1 - y0)), M = 18;
+  const W = (x1 - x0) * s + 2 * M, H = (y1 - y0) * s + 2 * M;
+  const X = v => M + (v - x0) * s, Y = v => M + (y1 - v) * s;
+  const indexOf = v => {
+    if (typeof v === 'number' && Number.isInteger(v)) return v >= 0 && v < raw.length ? v : null;
+    if (!items(v)) return null;
+    const k = raw.findIndex(x => key(items(x)) === key(items(v)));
+    return k < 0 ? null : k;
+  };
+  const hl = {};
+  (p.hl || []).forEach(([n, c]) => { const k = indexOf(lookup(fr, n)); if (k !== null && !hl[k]) hl[k] = c; });
+  const kept = new Set((items(lookup(fr, p.keep)) || []).filter(k => typeof k === 'number'));
+  const groups = items(lookup(fr, p.group)) || [];
+  const palette = ['blue', 'purple', 'green', 'yellow', 'red', 'orange', 'gray'], gcolor = {};
+  groups.forEach(g => { if (!(key(g) in gcolor)) gcolor[key(g)] = palette[Object.keys(gcolor).length % palette.length]; });
+  const labels = items(lookup(fr, p.labels)) || [];
+  let body = '';
+  const cell = num(lookup(fr, p.cell));
+  if (Number.isFinite(cell) && cell > 0 && (x1 - x0) / cell < 60 && (y1 - y0) / cell < 60) {
+    for (let t = Math.ceil(x0 / cell) * cell; t <= x1; t += cell) body += `<line x1="${X(t)}" y1="${Y(y1)}" x2="${X(t)}" y2="${Y(y0)}" style="stroke:var(--border)" stroke-dasharray="4 4"/>`;
+    for (let t = Math.ceil(y0 / cell) * cell; t <= y1; t += cell) body += `<line x1="${X(x0)}" y1="${Y(t)}" x2="${X(x1)}" y2="${Y(t)}" style="stroke:var(--border)" stroke-dasharray="4 4"/>`;
+  }
+  shapes.forEach((q, k) => {
+    const stroke = hl[k] || (kept.has(k) ? 'green' : 'gray'), width = hl[k] ? 3 : 1.8;
+    const label = '#' + k + (labels[k] !== undefined ? ' ' + fmt(labels[k], fr.objs) : '');
+    if (p.boxes) {
+      const fill = kept.has(k) ? 'green' : hl[k] || 'gray';
+      body += `<rect x="${X(q[0])}" y="${Y(q[3])}" width="${(q[2] - q[0]) * s}" height="${(q[3] - q[1]) * s}" style="fill:color-mix(in srgb, var(--${fill}) ${kept.has(k) || hl[k] ? 22 : 8}%, transparent);stroke:var(--${stroke})" stroke-width="${width}"/>` +
+        `<text x="${X(q[0]) + 3}" y="${Y(q[3]) + 12}" class="lbl" style="fill:var(--${stroke})">${esc(label)}</text>`;
+    } else {
+      const fill = groups[k] !== undefined ? gcolor[key(groups[k])] : 'gray';
+      body += `<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="${hl[k] ? 8 : 6}" style="fill:color-mix(in srgb, var(--${fill}) 45%, var(--panel));stroke:var(--${hl[k] || fill})" stroke-width="${width}"/>` +
+        `<text x="${X(q[0]) + 9}" y="${Y(q[1]) - 7}" class="lbl">${esc(label)}</text>`;
+    }
+  });
+  const note = p.boxes ? 'green = kept · orange/blue = boxes being compared · label = #index score'
+    : 'fill color = cluster (union-find root) · orange/blue = pair being checked';
+  return svgWrap(Math.round(W), Math.round(H), body) + `<div class="note">${note}</div>`;
+}
+
+function panelCallTree(p, fr, i) {
+  const ct = S.calls;
+  if (!ct.roots.length) return '<div class="empty">no calls</div>';
+  const NW = 150, NH = 44, GX = 12, GY = 26;
+  const onStack = new Set(fr.stack.map(s => s[0]));
+  let body = '', current = null;
+  const visit = n => {
+    if (n.start > i) return;
+    const x = 10 + n.x * (NW + GX), y = 10 + n.d * (NH + GY);
+    n.kids.forEach(k => {
+      if (k.start <= i) body += arrow(x + NW / 2, y + NH, 10 + k.x * (NW + GX) + NW / 2, 10 + k.d * (NH + GY), 'gray', { w: 1.6, orthogonal: true });
+    });
+    const returned = n.end !== null && n.end <= i;
+    let state = returned ? 'green' : onStack.has(n.id) ? 'blue' : 'gray';
+    if (fr.f === n.id) { state = 'orange'; current = { x: x + NW / 2, y: y + NH / 2 }; }
+    const label = n.label.length > 21 ? n.label.slice(0, 20) + '…' : n.label;
+    body += `<g><title>${esc(n.full)}${returned ? ' → ' + esc(fmt(n.ret, fr.objs)) : ''}</title><rect x="${x}" y="${y}" width="${NW}" height="${NH}" rx="8" style="fill:color-mix(in srgb, var(--${state}) 18%, var(--panel));stroke:var(--${state})" stroke-width="2"/>` +
+      `<text x="${x + NW / 2}" y="${y + 18}" text-anchor="middle" style="font-size:11px;fill:var(--text)">${esc(label)}</text>` +
+      (returned ? `<text x="${x + NW / 2}" y="${y + 34}" text-anchor="middle" class="lbl" style="fill:var(--green)">→ ${esc(fmt(n.ret, fr.objs).slice(0, 16))}</text>` : '') + '</g>';
+    n.kids.forEach(visit);
+  };
+  ct.roots.forEach(visit);
+  const w = 20 + ct.leaves * (NW + GX), h = 20 + (ct.depth + 1) * (NH + GY);
+  S.callScroll = current;
+  return svgWrap(w, h, body, 'calltreeScroll') + `<div class="note">Full size follows the active call; right-drag or scroll to explore other branches. Orange = running now · blue = waiting on the call stack · green = returned (value shown) · hover a box for its full arguments</div>`;
+}
+
+const RENDER = {
+  array: panelArray, grid: panelGrid, map: panelMap, seq: panelSeq, values: panelValues, linked: panelLinked,
+  tree: panelTree, graph: panelGraph, objgraph: panelObjGraph, intervals: panelIntervals, points: panelPoints,
+  heap: panelHeap, boxindex: panelBoxIndex, plane: panelPlane,
+};
+const WIDE = new Set(['calltree', 'graph', 'objgraph', 'linked', 'tree', 'intervals', 'boxindex', 'plane']);
+
+function panelTitle(p) {
+  if (p.title) return p.title;
+  if (p.t === 'values') return 'key values';
+  if (p.t === 'calltree') return 'recursion tree';
+  if (p.t === 'linked') return 'linked list (nodes and next pointers)';
+  if (p.t === 'tree') return 'binary tree';
+  if (p.t === 'graph') return 'graph';
+  if (p.t === 'objgraph') return 'graph (original → clone)';
+  if (p.t === 'intervals') return 'number line';
+  return p.v || p.t;
+}
+
+// ── Code panel ────────────────────────────────────────────────────────────────
+// Dark+ token groups: control-flow keywords purple, declaration/constant keywords blue.
+const KW = new Set(['return', 'if', 'elif', 'else', 'for', 'while', 'continue', 'break', 'pass', 'import', 'from',
+  'with', 'as', 'try', 'except', 'raise', 'yield']);
+const KD = new Set(['def', 'class', 'None', 'True', 'False', 'lambda', 'nonlocal', 'global', 'self', 'in', 'not',
+  'and', 'or', 'is']);
+function highlight(line) {
+  let out = '', i = 0;
+  while (i < line.length) {
+    const ch = line[i], rest = line.slice(i);
+    if (ch === '#') { out += `<span class="cm">${esc(rest)}</span>`; break; }
+    if (ch === '"' || ch === "'") {
+      let j = i + 1;
+      while (j < line.length && line[j] !== ch) { if (line[j] === '\\') j++; j++; }
+      out += `<span class="st">${esc(line.slice(i, j + 1))}</span>`; i = j + 1; continue;
+    }
+    const word = /^[A-Za-z_]\w*/.exec(rest);
+    if (word) {
+      const w = word[0], after = line.slice(i + w.length);
+      const before = line.slice(0, i);
+      const isParam = /^\s*def\s+\w+\(/.test(line) && before.includes('(') && !/^\s*\(/.test(after);
+      if (KW.has(w)) out += `<span class="kw">${w}</span>`;
+      else if (KD.has(w)) out += `<span class="kd">${w}</span>`;
+      else if (/class\s+$/.test(before) || (/^[A-Z]/.test(w) && /^\s*\(/.test(after))) out += `<span class="ty">${w}</span>`;
+      else if (/^\s*\(/.test(after)) out += `<span class="fnn">${w}</span>`;
+      else if (isParam) out += `<span class="vr">${w}</span>`;
+      else out += esc(w);
+      i += w.length; continue;
+    }
+    const n = /^\d+(\.\d+)?/.exec(rest);
+    if (n) { out += `<span class="nm">${n[0]}</span>`; i += n[0].length; continue; }
+    out += esc(ch); i++;
+  }
+  return out;
+}
+function renderCode() {
+  const lines = S.prob.code.replace(/\n$/, '').split('\n');
+  $('code').innerHTML = lines.map((ln, k) => `<div class="ln" data-l="${k + 1}"><span class="no">${k + 1}</span><span class="mk"></span><span class="tx">${highlight(ln) || ' '}</span><span class="cnt"></span></div>`).join('');
+}
+function updateCode(fr) {
+  const span = S.prob.spans[fr.l] || [fr.l, fr.l];
+  const box = $('code');
+  box.querySelectorAll('.ln').forEach(el => {
+    const l = +el.dataset.l;
+    const on = l >= span[0] && l <= span[1];
+    el.className = 'ln' + (on ? ' act ' + (fr.k === 'call' ? 'call' : fr.k === 'ret' ? 'ret' : '') : '');
+    el.querySelector('.mk').textContent = l === span[0] && on ? '▶' : '';
+    el.querySelector('.cnt').textContent = l === span[0] && on && fr.k === 'line' ? `×${fr.count}` : '';
+  });
+  const act = box.querySelector('.ln.act');
+  if (act) {
+    const top = act.offsetTop, bottom = top + act.offsetHeight;
+    if (top < box.scrollTop + 20 || bottom > box.scrollTop + box.clientHeight - 20) box.scrollTop = top - box.clientHeight / 2;
+  }
+  const kind = { call: 'entering function', ret: 'returning', resume: 'back from a call', line: 'executed' }[fr.k];
+  $('codeInfo').textContent = `line ${fr.l} · ${kind} · in ${fr.fn}()`;
+}
+
+// ── Variables panel ───────────────────────────────────────────────────────────
+function varRows(scope, names, prevScope, changed, objs) {
+  return names.map(n => {
+    const has = n in scope;
+    const v = scope[n];
+    const was = prevScope && n in prevScope ? prevScope[n] : undefined;
+    const isChg = has && changed && (was === undefined || key(was) !== key(v));
+    let val = has ? esc(fmt(v, objs)) : '<span class="unset">not yet assigned</span>';
+    if (has && isObj(v) && '$q' in v) val += ' <span class="was">deque: popleft() takes the left end, append() adds on the right</span>';
+    if (isChg) val += `<span class="was">was: ${was === undefined ? 'not assigned' : esc(fmt(was, objs))}</span>`;
+    return `<tr class="${isChg ? 'changed' : ''}"><td class="n">${esc(n)}</td><td class="v">${val}</td></tr>`;
+  }).join('');
+}
+function updateVars(fr, prev) {
+  const depth = fr.stack.length;
+  let html = `<div class="vgroup"><h3>Active calls (${depth}), newest first</h3><ul class="stack-list">` +
+    fr.stack.slice().reverse().map((s, k) => `<li class="${k === 0 ? 'cur' : ''}">${esc(s[1])}(${esc(s[2])})</li>`).join('') + '</ul></div>';
+  const sameFrame = prev && prev.f === fr.f;
+  const names = (S.names[fr.f] || []).slice();
+  Object.keys(fr.loc).forEach(n => { if (!names.includes(n)) names.push(n); });
+  html += `<div class="vgroup"><h3>Inside ${esc(fr.fn)}()</h3><table class="vtable">${names.length ? varRows(fr.loc, names, sameFrame ? prev.loc : null, sameFrame || fr.k === 'call', fr.objs) : '<tr><td class="unset">no local variables</td></tr>'}</table></div>`;
+  const outNames = Object.keys(fr.out).filter(n => !(n in fr.loc));
+  if (fr.ofn && outNames.length) {
+    html += `<div class="vgroup"><h3>Shared from ${esc(fr.ofn)}()</h3><table class="vtable">${varRows(fr.out, outNames, prev ? prev.out : null, true, fr.objs)}</table></div>`;
+  }
+  if (fr.k === 'ret' || fr.k === 'resume') {
+    html += `<div class="vgroup"><h3>Return value</h3><table class="vtable"><tr class="changed"><td class="n">${esc(fr.k === 'ret' ? fr.fn : fr.callee)}()</td><td class="v">${esc(fmt(fr.ret, fr.objs))}</td></tr></table></div>`;
+  }
+  $('vars').innerHTML = html;
+}
+
+// ── Explanation ───────────────────────────────────────────────────────────────
+function stmtText(l) {
+  const span = S.prob.spans[l] || [l, l];
+  const lines = S.prob.code.split('\n').slice(span[0] - 1, span[1]);
+  return lines.map(s => s.replace(/\s+#.*$/, '').trim()).join(' ');
+}
+function subsText(subs, objs) {
+  return (subs || []).map(([s, v]) => `<code>${esc(s)}</code> = <b>${esc(fmt(v, objs))}</b>`).join(', ');
+}
+function describeChanges(fr, prev) {
+  const out = [];
+  if (!prev) return out;
+  if (prev.f === fr.f) {
+    Object.keys(fr.loc).forEach(n => {
+      if (!(n in prev.loc)) out.push(`<li><b>${esc(n)}</b> created = ${esc(fmt(fr.loc[n], fr.objs))}</li>`);
+      else if (key(prev.loc[n]) !== key(fr.loc[n])) out.push(`<li><b>${esc(n)}</b>: ${esc(fmt(prev.loc[n], prev.objs))} → ${esc(fmt(fr.loc[n], fr.objs))}</li>`);
+    });
+    Object.keys(prev.loc).forEach(n => { if (!(n in fr.loc)) out.push(`<li><b>${esc(n)}</b> deleted</li>`); });
+  }
+  if (prev.ofn === fr.ofn) {
+    Object.keys(fr.out).forEach(n => {
+      if (n in fr.loc) return;
+      if (n in prev.out && key(prev.out[n]) !== key(fr.out[n])) out.push(`<li><b>${esc(n)}</b>: ${esc(fmt(prev.out[n], prev.objs))} → ${esc(fmt(fr.out[n], fr.objs))}</li>`);
+    });
+  }
+  fr.changedObjs.forEach(id => {
+    const now = fr.objs[id], before = prev.objs[id];
+    if (!now) return;
+    if (!before) { out.push(`<li>new node ${esc(nodeLabel(id, fr.objs))} created</li>`); return; }
+    Object.keys(now.f).forEach(fld => {
+      if (key(now.f[fld]) !== key(before.f[fld])) out.push(`<li>${esc(nodeLabel(id, fr.objs))}.<b>${esc(fld)}</b>: ${esc(fmt(before.f[fld], prev.objs))} → ${esc(fmt(now.f[fld], fr.objs))}</li>`);
+    });
+  });
+  return out;
+}
+function updateExplain(fr, prev, next) {
+  const P = S.prob, objs = fr.objs, rows = [];
+  let title;
+  if (fr.k === 'call') {
+    const top = fr.stack[fr.stack.length - 1];
+    title = `Line ${fr.l}: call <code>${esc(top[1])}(${esc(top[2])})</code>`;
+    rows.push(['Call', `Python starts running <code>${esc(fr.fn)}</code> with the values shown under Variables. ${fr.stack.length > 1 ? `It is ${fr.stack.length} calls deep.` : ''}`]);
+  } else if (fr.k === 'ret') {
+    title = `Line ${fr.l}: <code>${esc(fr.fn)}</code> returns <code>${esc(fmt(fr.ret, objs))}</code>`;
+    rows.push(['Return', `<code>${esc(fr.fn)}</code> is finished${fr.stack.length > 1 ? `, so Python goes back to <code>${esc(fr.stack[fr.stack.length - 2][1])}</code>` : '. This is the final answer'}.`]);
+  } else if (fr.k === 'resume') {
+    title = `Line ${fr.l}: back in <code>${esc(fr.fn)}</code>`;
+    rows.push(['Resume', `<code>${esc(fr.callee)}</code> returned <b>${esc(fmt(fr.ret, objs))}</b>. Line ${fr.l} continues with that value.`]);
+  } else {
+    title = `Line ${fr.l}: <code>${esc(stmtText(fr.l))}</code>`;
+    if (fr.count > 1) rows.push(['Repeat', `This line has now run ${fr.count} times in this example.`]);
+  }
+  const c = fr.cond;
+  if (c && fr.k === 'line') {
+    if (c.kind === 'for') {
+      const targets = (c.targets || []).map(n => `<code>${esc(n)}</code> = <b>${esc(fmt(lookup(fr, n), objs))}</b>`).join(', ');
+      rows.push(['Loop', c.ok
+        ? `Take the next item from <code>${esc(c.src)}</code> (round ${fr.iter[fr.l]}): ${targets}.`
+        : `<code>${esc(c.src)}</code> has no items left, so the loop ends.`]);
+    } else {
+      const val = c.ok === null || c.ok === undefined ? '' : `<span class="pill ${c.ok ? 't' : 'f'}">${c.ok ? 'True' : 'False'}</span>`;
+      rows.push(['Condition', `<code>${esc(c.src)}</code> → ${val}` + (c.subs && c.subs.length ? `<br>with ${subsText(c.subs, objs)}` : '')]);
+      const what = c.kind === 'while'
+        ? (c.ok ? 'True, so the loop runs another round.' : 'False, so the loop stops.')
+        : (c.ok ? 'True, so the indented lines below run.' : 'False, so the indented lines below are skipped.');
+      rows.push(['Decision', what]);
+    }
+  }
+  const trivial = fr.calc && !fr.calc.target && !(fr.calc.subs || []).length && /^[\[\]{}()\d'", .:-]*$|^None$|^True$|^False$/.test(fr.calc.src);
+  if (fr.calc && fr.k === 'line' && !trivial) {
+    let txt = `<code>${esc(fr.calc.src)}</code>`;
+    if (fr.calc.subs && fr.calc.subs.length) txt += ` with ${subsText(fr.calc.subs, objs)}`;
+    if ('val' in fr.calc) txt += ` → <b>${esc(fmt(fr.calc.val, objs))}</b>`;
+    if (fr.calc.target) txt += `<br><code>${esc(fr.calc.target[0])}</code> was <b>${esc(fmt(fr.calc.target[1], objs))}</b> and is updated with this value (${esc(fr.calc.op)}).`;
+    rows.push(['Compute', txt]);
+  }
+  const changes = describeChanges(fr, prev);
+  if (changes.length) rows.push(['Changed', `<ul class="changes">${changes.join('')}</ul>`]);
+  else if (fr.k === 'line' && !c) rows.push(['Changed', 'Nothing changed on this step.']);
+  if (next && next.k === 'call' && fr.k !== 'call') {
+    const top = next.stack[next.stack.length - 1];
+    rows.push(['Calls', `This line calls <code>${esc(top[1])}(${esc(top[2])})</code>; the next step enters it.`]);
+  }
+  const why = P.comments[fr.l];
+  if (why && fr.k !== 'ret') rows.push(['Why', esc(why)]);
+  if (next) {
+    rows.push(['Next', next.k === 'call' ? `enter <code>${esc(next.fn)}</code> (line ${next.l})` : next.k === 'ret' ? `<code>${esc(next.fn)}</code> returns (line ${next.l})` : next.k === 'resume' ? `back in <code>${esc(next.fn)}</code> at line ${next.l}` : `line ${next.l}: <code>${esc(stmtText(next.l))}</code>`]);
+  }
+  let html = `<h3>${title}</h3>` + rows.map(([k, v]) => `<div class="row"><span class="lab">${k}</span> ${v}</div>`).join('');
+  if (!next) {
+    const ex = S.ex;
+    const match = ex.expected === null ? '' : `<span class="ok">✓ matches the expected answer</span>`;
+    html += `<div class="final-box"><b>Final result:</b> <code>${esc(ex.output)}</code> ${match}<div class="note" style="color:var(--text)">${esc(finalWhy())}</div></div>`;
+  }
+  $('expl').innerHTML = html;
+}
+function finalWhy() {
+  const P = S.prob;
+  const idea = P.notes && P.notes.Idea;
+  const hint = P.task && P.task.Hint;
+  return idea || hint || '';
+}
+
+// ── Visualization assembly ───────────────────────────────────────────────────
+function updateViz(fr, prev) {
+  const html = S.prob.viz.map((p, panelIndex) => {
+    const body = p.t === 'calltree' ? panelCallTree(p, fr, S.i) : RENDER[p.t](p, fr, prev);
+    const rows = p.t === 'grid' ? items(lookup(fr, p.v)) : null;
+    const wideGrid = rows && rows.length && (items(rows[0]) || []).length > 6;
+    return `<div class="vp${WIDE.has(p.t) || wideGrid ? ' wide' : ''}${S.diagramDetail.has(panelIndex) ? ' detail' : ''}" data-panel="${panelIndex}"><div class="vp-title">${esc(panelTitle(p))}</div>${body}</div>`;
+  }).join('');
+  $('viz').innerHTML = html;
+  document.querySelectorAll('[data-view]').forEach(button => {
+    const panel = button.closest('.vp'), index = +panel.dataset.panel;
+    const selected = S.diagramDetail.has(index) === (button.dataset.view === 'detail');
+    button.classList.toggle('on', selected);
+    button.setAttribute('aria-pressed', String(selected));
+    button.onclick = () => {
+      if (button.dataset.view === 'detail') S.diagramDetail.add(index);
+      else S.diagramDetail.delete(index);
+      updateViz(fr, prev);
+    };
+  });
+  document.querySelectorAll('.diagram').forEach(diagram => {
+    let drag = null;
+    const panel = diagram.closest('.vp'), index = +panel.dataset.panel;
+    const svg = diagram.querySelector('svg');
+    const width = +svg.getAttribute('width');
+    const applyZoom = zoom => { svg.style.width = `${width * zoom}px`; };
+    if (panel.classList.contains('detail')) applyZoom(S.diagramZoom.get(index) || 1);
+    diagram.addEventListener('wheel', event => {
+      if (!panel.classList.contains('detail') || !(event.buttons & 2) && !drag) return;
+      event.preventDefault();
+      const oldZoom = S.diagramZoom.get(index) || 1;
+      const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? diagram.clientHeight : 1);
+      const zoom = Math.max(0.25, Math.min(4, oldZoom * Math.exp(-delta * 0.002)));
+      const bounds = diagram.getBoundingClientRect();
+      const x = event.clientX - bounds.left, y = event.clientY - bounds.top;
+      const left = (diagram.scrollLeft + x) * zoom / oldZoom - x;
+      const top = (diagram.scrollTop + y) * zoom / oldZoom - y;
+      S.diagramZoom.set(index, zoom);
+      applyZoom(zoom);
+      diagram.scrollLeft = left;
+      diagram.scrollTop = top;
+      // Continue dragging from the new zoomed position without jumping.
+      if (drag) Object.assign(drag, { x: event.clientX, y: event.clientY,
+        left: diagram.scrollLeft, top: diagram.scrollTop });
+    }, { passive: false });
+    diagram.addEventListener('contextmenu', event => {
+      if (diagram.closest('.vp').classList.contains('detail')) event.preventDefault();
+    });
+    diagram.addEventListener('pointerdown', event => {
+      if (event.button !== 2 || !diagram.closest('.vp').classList.contains('detail')) return;
+      event.preventDefault();
+      // Playback replaces the diagram on every step, so pause while exploring it.
+      stop();
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY,
+        left: diagram.scrollLeft, top: diagram.scrollTop };
+      diagram.setPointerCapture(event.pointerId);
+      diagram.classList.add('panning');
+    });
+    diagram.addEventListener('pointermove', event => {
+      if (!drag || event.pointerId !== drag.id) return;
+      diagram.scrollLeft = drag.left + drag.x - event.clientX;
+      diagram.scrollTop = drag.top + drag.y - event.clientY;
+    });
+    const endPan = event => {
+      if (!drag || event.pointerId !== drag.id) return;
+      drag = null;
+      diagram.classList.remove('panning');
+      if (diagram.hasPointerCapture(event.pointerId)) diagram.releasePointerCapture(event.pointerId);
+    };
+    diagram.addEventListener('pointerup', endPan);
+    diagram.addEventListener('pointercancel', endPan);
+    diagram.addEventListener('lostpointercapture', endPan);
+  });
+  const sc = document.getElementById('calltreeScroll');
+  if (sc && sc.closest('.vp').classList.contains('detail') && S.callScroll) {
+    const zoom = S.diagramZoom.get(+sc.closest('.vp').dataset.panel) || 1;
+    sc.scrollLeft = Math.max(0, S.callScroll.x * zoom - sc.clientWidth / 2);
+    sc.scrollTop = Math.max(0, S.callScroll.y * zoom - sc.clientHeight / 2);
+  }
+}
+
+function computeAxes() {
+  S.axis = {};
+  S.prob.viz.filter(p => p.t === 'intervals').forEach(p => {
+    let lo = Infinity, hi = -Infinity;
+    S.frames.forEach(fr => {
+      p.rows.forEach(([name]) => (items(lookup(fr, name)) || []).map(pairOf).filter(Boolean).forEach(([s, e]) => { lo = Math.min(lo, s); hi = Math.max(hi, e); }));
+      (p.marks || []).forEach(n => { const m = num(lookup(fr, n)); if (Number.isFinite(m)) { lo = Math.min(lo, m); hi = Math.max(hi, m); } });
+    });
+    if (!Number.isFinite(lo)) { lo = 0; hi = 10; }
+    S.axis[p.rows.map(r => r[0]).join('|')] = [lo, hi];
+  });
+}
+
+// ── Step rendering and controls ──────────────────────────────────────────────
+function show(i) {
+  const n = S.frames.length;
+  S.i = Math.max(0, Math.min(n - 1, i));
+  const fr = S.frames[S.i], prev = S.i > 0 ? S.frames[S.i - 1] : null, next = S.i + 1 < n ? S.frames[S.i + 1] : null;
+  updateViz(fr, prev);
+  updateCode(fr);
+  updateVars(fr, prev);
+  updateExplain(fr, prev, next);
+  $('slider').value = S.i;
+  $('stepNo').textContent = `step ${S.i + 1} / ${n}`;
+  $('prevBtn').disabled = S.i === 0;
+  $('nextBtn').disabled = S.i === n - 1;
+  $('resetBtn').disabled = S.i === 0;
+  $('endBtn').disabled = S.i === n - 1;
+  $('ioOutput').innerHTML = S.i === n - 1 ? `<span class="ok">${esc(S.ex.output)}</span>` : '<span class="unset">(available at the final step)</span>';
+  if (S.i === n - 1) stop();
+  try { history.replaceState(null, '', `#p=${S.prob.label}&e=${S.e}&s=${S.i}`); } catch (e) { /* file:// may block */ }
+}
+function stop() {
+  if (S.timer) clearInterval(S.timer);
+  S.timer = null;
+  $('playBtn').textContent = '▶ Play';
+}
+function play() {
+  if (S.timer) { stop(); return; }
+  if (S.i >= S.frames.length - 1) show(0);
+  $('playBtn').textContent = '⏸ Pause';
+  S.timer = setInterval(() => show(S.i + 1), +$('speedSel').value);
+}
+function mainLoopIndex() {
+  const idx = S.frames.findIndex(fr => fr.k === 'line' && S.prob.loops[fr.l] && S.prob.loops[fr.l] !== 'if' && fr.stack.length === 1);
+  return idx >= 0 ? idx : S.frames.findIndex(fr => fr.k === 'line');
+}
+
+function loadExample(e, step = 0) {
+  stop();
+  S.e = e;
+  S.diagramDetail = new Set();
+  S.diagramZoom = new Map();
+  S.ex = S.prob.examples[e];
+  S.frames = reconstruct(S.ex);
+  S.names = localNames(S.frames);
+  S.firstObjs = new Set(Object.keys(S.frames[0].objs));
+  const ct = S.prob.viz.find(p => p.t === 'calltree');
+  S.calls = buildCallTree(S.frames, ct && ct.exclude ? ct.exclude : []);
+  computeAxes();
+  document.querySelectorAll('#exampleBtns button').forEach((b, k) => b.classList.toggle('on', k === e));
+  $('ioInput').textContent = S.ex.input;
+  $('ioExpected').textContent = S.ex.expected === null ? '(no fixed expectation — see output)' : S.ex.expected;
+  $('slider').max = S.frames.length - 1;
+  $('loopBtn').disabled = mainLoopIndex() <= 0;
+  if (S.ex.truncated) $('ioExpected').textContent += '  · trace truncated';
+  show(step);
+}
+function loadProblem(p, e = 0, step = 0) {
+  stop();
+  S.p = p;
+  S.prob = DATA[p];
+  const P = S.prob;
+  $('probSelect').value = String(p);
+  const base = P.label.split('-')[0];
+  const methods = DATA.map((Q, k) => [Q, k]).filter(([Q]) => Q.label.split('-')[0] === base);
+  const methodName = Q => (/\(([^()]*)\)$/.exec(Q.title) || [, Q.title])[1];
+  const paired = methods.length > 1;
+  $('probTitle').textContent = `${base} · ${paired ? P.title.replace(/\s*\([^()]*\)$/, '') : P.title}`;
+  $('methods').innerHTML = paired ? methods.map(([Q, k]) => `<button data-p="${k}"${k === p ? ' class="on"' : ''}>${esc(methodName(Q))}</button>`).join('') : '';
+  document.querySelectorAll('#methods button').forEach(b => b.addEventListener('click', () => loadProblem(+b.dataset.p)));
+  const facts = P.tier.split(' · ').filter(x => !/^Tier \d|priority$|^Extension$|^Supplement$/.test(x));
+  $('probTier').innerHTML = `${esc(P.topic)} · ${esc(facts.join(' · '))}${P.link ? ` · <a href="${esc(P.link)}" target="_blank" rel="noopener">LeetCode</a>` : ''}`;
+  const T = P.task || {};
+  $('taskText').textContent = T.Task || T.Interviewer || '';
+  const parts = [['Input and output', T['Input/output']], ['Example 1', T['Example 1']], ['Example 2', T['Example 2']],
+    ['Constraints', T.Constraints], ['Hint', T.Hint]];
+  $('taskGrid').innerHTML = parts.filter(([, v]) => v).map(([k, v]) => `<div><b>${k}:</b> ${esc(v)}</div>`).join('');
+  $('detailsBox').hidden = !$('taskGrid').innerHTML;
+  $('detailsBox').open = $('ideaBox').open = false;
+  $('ideaText').textContent = (P.notes && P.notes.Idea) || '';
+  $('ideaBox').hidden = !$('ideaText').textContent;
+  $('exampleBtns').innerHTML = P.examples.map((ex, k) => `<button data-e="${k}">${esc(caseName(ex.name))}</button>`).join('');
+  document.querySelectorAll('#exampleBtns button').forEach(b => b.addEventListener('click', () => loadExample(+b.dataset.e)));
+  renderCode();
+  renderComplexity();
+  $('prevProb').disabled = p === 0;
+  $('nextProb').disabled = p === DATA.length - 1;
+  loadExample(Math.min(e, P.examples.length - 1), step);
+}
+function caseName(name) {
+  return name.replace(/^Normal/, 'Basic').replace(/^Edge/, 'Edge case').replace(/^Complex/, 'Harder');
+}
+function renderComplexity() {
+  const P = S.prob;
+  let html = '';
+  if (P.complexity && P.complexity.length) {
+    html = '<table class="cx-table">' + P.complexity.map(([k, o, why]) => `<tr><td class="k">${esc(k)}</td><td class="o">${esc(o)}</td><td>${esc(why)}</td></tr>`).join('') + '</table>';
+  } else if (P.notes && P.notes.Complexity) {
+    html = `<p>${esc(P.notes.Complexity)}</p>`;
+  }
+  html += '<p class="note">Space counts the input and everything the solution builds. Auxiliary space leaves out the input and the returned answer.</p>';
+  $('complexity').innerHTML = html;
+}
+
+function initSelect() {
+  let html = '', topic = null;
+  DATA.forEach((P, k) => {
+    if (P.topic !== topic) { if (topic !== null) html += '</optgroup>'; topic = P.topic; html += `<optgroup label="${esc(topic)}">`; }
+    html += `<option value="${k}">${esc(P.label.split('-')[0])} ${esc(P.title)}</option>`;
+  });
+  $('probSelect').innerHTML = html + '</optgroup>';
+}
+function initTheme() {
+  const modes = ['auto', 'light', 'dark'];
+  let mode = 'auto';
+  try { mode = localStorage.getItem('dsa-theme') || 'auto'; } catch (e) { /* storage blocked */ }
+  const apply = () => {
+    if (mode === 'auto') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', mode);
+    $('themeBtn').textContent = 'Theme: ' + mode;
+  };
+  apply();
+  $('themeBtn').addEventListener('click', () => {
+    mode = modes[(modes.indexOf(mode) + 1) % modes.length];
+    try { localStorage.setItem('dsa-theme', mode); } catch (e) { /* ignore */ }
+    apply();
+  });
+}
+
+function init() {
+  initSelect();
+  initTheme();
+  $('probSelect').addEventListener('change', e => loadProblem(+e.target.value));
+  $('prevProb').addEventListener('click', () => loadProblem(Math.max(0, S.p - 1)));
+  $('nextProb').addEventListener('click', () => loadProblem(Math.min(DATA.length - 1, S.p + 1)));
+  $('prevBtn').addEventListener('click', () => { stop(); show(S.i - 1); });
+  $('nextBtn').addEventListener('click', () => { stop(); show(S.i + 1); });
+  $('resetBtn').addEventListener('click', () => { stop(); show(0); });
+  $('playBtn').addEventListener('click', play);
+  $('endBtn').addEventListener('click', () => { stop(); show(S.frames.length - 1); });
+  $('loopBtn').addEventListener('click', () => { stop(); show(mainLoopIndex()); });
+  $('slider').addEventListener('input', e => { stop(); show(+e.target.value); });
+  $('speedSel').addEventListener('change', () => { if (S.timer) { stop(); play(); } });
+  document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+    if (e.key === 'ArrowRight') { stop(); show(S.i + 1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { stop(); show(S.i - 1); e.preventDefault(); }
+    else if (e.key === ' ') { play(); e.preventDefault(); }
+    else if (e.key === 'Home') { stop(); show(0); }
+    else if (e.key === 'End') { stop(); show(S.frames.length - 1); }
+  });
+  const m = /p=([\w.-]+)&e=(\d+)(?:&s=(\d+))?/.exec(location.hash);
+  const p = m ? DATA.findIndex(P => P.label === m[1]) : 0;
+  loadProblem(p >= 0 ? p : 0, m ? +m[2] : 0, m && m[3] ? +m[3] : 0);
+}
+init();
+</script>
+</body>
+</html>
