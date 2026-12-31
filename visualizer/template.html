@@ -36,6 +36,8 @@
   --sans: "Noto Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: Menlo, Monaco, Consolas, "Droid Sans Mono", "DejaVu Sans Mono", "Courier New", monospace;
 }
+/* Overall page size. Phones reset it to 1 below; vh lengths divide by it to keep their screen share. */
+:root { --scale: .8; zoom: var(--scale); }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
@@ -110,8 +112,8 @@ header.top h1 small { display: block; font-size: 14px; font-weight: 400; color: 
 .scroll-x { overflow-x: auto; overflow-y: hidden; }
 .diagram-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
 .diagram-tools button { font-size: 12px; padding: 3px 8px; }
-.diagram { overflow: auto; max-height: 60vh; }
-.diagram svg { display: block; max-width: 100%; height: auto; max-height: 58vh; margin: auto; }
+.diagram { overflow: auto; max-height: calc(60vh / var(--scale)); }
+.diagram svg { display: block; max-width: 100%; height: auto; max-height: calc(58vh / var(--scale)); margin: auto; }
 .vp.detail .diagram { cursor: grab; }
 .vp.detail .diagram.panning { cursor: grabbing; user-select: none; }
 .vp.detail .diagram svg { max-width: none; max-height: none; margin: 0; }
@@ -246,7 +248,8 @@ svg .val { font-size: 13px; fill: var(--text); font-weight: 600; }
 .cx-table td.k { white-space: nowrap; color: var(--muted); width: 1%; }
 .cx-table td.o { font-family: var(--mono); font-weight: 650; white-space: nowrap; width: 1%; }
 
-@media (max-width: 900px) {
+@media (max-width: 720px) {
+  :root { --scale: 1; }
   .mid { grid-template-columns: 1fr; }
   .task-grid { grid-template-columns: 1fr; }
   .code, .vars { max-height: 380px; }
@@ -1435,6 +1438,8 @@ function updateViz(fr, prev) {
     const panel = diagram.closest('.vp'), index = +panel.dataset.panel;
     const svg = diagram.querySelector('svg');
     const width = +svg.getAttribute('width');
+    // Pointer positions are in screen pixels; scroll offsets are in the page's own scaled pixels.
+    const pageScale = diagram.currentCSSZoom || 1;
     const applyZoom = zoom => { svg.style.width = `${width * zoom}px`; };
     if (panel.classList.contains('detail')) applyZoom(S.diagramZoom.get(index) || 1);
     diagram.addEventListener('wheel', event => {
@@ -1444,7 +1449,7 @@ function updateViz(fr, prev) {
       const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? diagram.clientHeight : 1);
       const zoom = Math.max(0.25, Math.min(4, oldZoom * Math.exp(-delta * 0.002)));
       const bounds = diagram.getBoundingClientRect();
-      const x = event.clientX - bounds.left, y = event.clientY - bounds.top;
+      const x = (event.clientX - bounds.left) / pageScale, y = (event.clientY - bounds.top) / pageScale;
       const left = (diagram.scrollLeft + x) * zoom / oldZoom - x;
       const top = (diagram.scrollTop + y) * zoom / oldZoom - y;
       S.diagramZoom.set(index, zoom);
@@ -1470,8 +1475,8 @@ function updateViz(fr, prev) {
     });
     diagram.addEventListener('pointermove', event => {
       if (!drag || event.pointerId !== drag.id) return;
-      diagram.scrollLeft = drag.left + drag.x - event.clientX;
-      diagram.scrollTop = drag.top + drag.y - event.clientY;
+      diagram.scrollLeft = drag.left + (drag.x - event.clientX) / pageScale;
+      diagram.scrollTop = drag.top + (drag.y - event.clientY) / pageScale;
     });
     const endPan = event => {
       if (!drag || event.pointerId !== drag.id) return;
